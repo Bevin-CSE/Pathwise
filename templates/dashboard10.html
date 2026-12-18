@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PATHWISE</title>
+<link rel="icon" href="https://img.freepik.com/premium-vector/pw-linked-logo-business-company-identity-creative-letter-pw-logo-vector_754537-571.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#4F46E5;
+    --violet:#9333EA;
+    --sky:#38BDF8;
+    --ink:#161427;
+    --slate:#5B5876;
+    --slate-soft:#8C89A6;
+    --cloud:#eef4ff;
+    --white:#FFFFFF;
+    --line:#E8E6F5;
+    --glass-bg:rgba(255,255,255,0.66);
+    --glass-border:rgba(255,255,255,0.8);
+    --brand-gradient:linear-gradient(135deg,#4F46E5 0%,#7C3AED 52%,#9333EA 100%);
+    --brand-gradient-soft:linear-gradient(135deg,rgba(79,70,229,0.12),rgba(147,51,234,0.12));
+    --shadow-sm:0 4px 16px rgba(79,70,229,0.08);
+    --shadow-md:0 12px 32px rgba(79,70,229,0.12);
+    --shadow-lg:0 24px 60px rgba(45,32,120,0.16);
+    --radius-lg:28px;
+    --radius-md:20px;
+    --radius-sm:14px;
+    --header-h:72px;
+    --header-bg:#0D1B3E;
+    --header-border:#1a2d5a;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden;}
+  img,svg{display:block;}
+  a{text-decoration:none;color:inherit;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  ul{list-style:none;}
+  h1,h2,h3{font-family:'Outfit',sans-serif;line-height:1.12;color:var(--ink);}
+
+  .eyebrow{
+    font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--indigo);display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--brand-gradient);}
+  :focus-visible{outline:2.5px solid var(--violet);outline-offset:3px;border-radius:6px;}
+  .section-inner{max-width:1240px;margin:0 auto;padding:0 32px;}
+  .head-row{max-width:640px;margin-bottom:48px;}
+  .head-row.center{margin:0 auto 56px;text-align:center;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:0.95rem;padding:14px 28px;border-radius:100px;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease,border-color .25s ease;white-space:nowrap;}
+  .btn svg{width:18px;height:18px;flex-shrink:0;}
+  .btn-primary{background:var(--brand-gradient);color:#fff;box-shadow:var(--shadow-md);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(124,58,237,0.32);}
+  .btn-primary:disabled{opacity:0.45;cursor:not-allowed;transform:none;box-shadow:none;}
+  .btn-outline{background:#fff;color:var(--indigo);border:1.5px solid var(--line);}
+  .btn-outline:hover{border-color:var(--violet);background:var(--brand-gradient-soft);transform:translateY(-2px);}
+  .btn-text{color:var(--indigo);font-weight:600;font-size:0.92rem;padding:6px 0;display:inline-flex;align-items:center;gap:6px;}
+  .btn-text svg{width:15px;height:15px;transition:transform .25s ease;}
+  .btn-text:hover svg{transform:translateX(4px);}
+
+  /* ===== HEADER ===== */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    height:var(--header-h);
+    display:flex;align-items:center;
+    background:#0D1B3E;
+    border-bottom:1px solid var(--header-border);
+    transition:box-shadow .3s ease;
+  }
+  header.scrolled{box-shadow:0 4px 20px rgba(0,0,0,0.35);}
+
+  .nav-wrap{
+    width:100%;max-width:1280px;margin:0 auto;padding:0 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+  }
+
+  .logo{display:flex;align-items:center;gap:12px;flex-shrink:0;}
+  .logo-circle{
+    width:52px;height:52px;border-radius:50%;overflow:hidden;
+    border:2px solid #2a4080;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,0.25);
+  }
+  .logo-circle img{width:100%;height:100%;object-fit:cover;display:block;}
+  .logo-wordmark{font-family:'Outfit',sans-serif;font-size:2.12rem;font-weight:800;color:#ffffff;letter-spacing:0.06em;}
+  .logo-wordmark span{background:linear-gradient(135deg,#C9A84C,#F0D070);-webkit-background-clip:text;background-clip:text;color:transparent;}
+
+  nav.main-nav{display:flex;align-items:center;gap:4px;}
+  .nav-link{font-size:1.5rem;font-weight:800;color:rgba(255,255,255,0.82);padding:9px 18px;border-radius:6px;transition:color .2s ease,background .2s ease;white-space:nowrap;}
+  .nav-link:hover{color:#fff;background:rgb(20,40,255);}
+  .nav-link .accent{color:#C9A84C;font-weight:700;}
+
+  .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .signup-btn{display:flex;align-items:center;font-size:0.88rem;font-weight:700;color:#fff;padding:9px 22px;border-radius:6px;background:#3B5BDB;border:none;transition:all .2s ease;cursor:pointer;box-shadow:0 4px 14px rgba(59,91,219,0.40);}
+  .signup-btn:hover{background:#3451c7;transform:translateY(-1px);box-shadow:0 6px 18px rgba(59,91,219,0.50);}
+
+  .nav-toggle{display:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:8px;border:1.5px solid rgba(0,0,0,0.2);background:transparent;flex-shrink:0;cursor:pointer;}
+  .nav-toggle svg{width:20px;height:20px;color:#111;}
+
+  /* ===== HERO ===== */
+  .hero-banner img{width:100%;height:100%;object-fit:cover;object-position:center;}
+  .bg-white{background:linear-gradient(135deg,#eef6ff,#dbeafe,#bfdbfe);}
+  .bg-cloud{background:#eef4ff;}
+
+  /* ===== MARKSHEET ENTRY SECTION ===== */
+  .marksheet-section{padding:110px 0;}
+
+  .marksheet-card{
+    background:#fff;
+    border-radius:var(--radius-lg);
+    box-shadow:var(--shadow-lg);
+    border:1.5px solid var(--line);
+    overflow:hidden;
+    max-width:860px;
+    margin:0 auto;
+  }
+
+  .marksheet-header{
+    padding:32px 40px 24px;
+    border-bottom:1.5px solid var(--line);
+    display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+    background:linear-gradient(135deg,#f8f6ff,#eef4ff);
+  }
+
+  .marksheet-header-left{display:flex;align-items:flex-start;gap:18px;}
+  .ms-icon-wrap{width:56px;height:56px;border-radius:16px;background:var(--brand-gradient-soft);border:1.5px solid rgba(79,70,229,0.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .ms-icon-wrap svg{width:28px;height:28px;color:var(--indigo);}
+  .ms-header-text h2{font-size:1.55rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+  .ms-header-text p{font-size:0.88rem;color:var(--slate);line-height:1.6;max-width:380px;}
+  .ms-accent-bar{width:60px;height:4px;border-radius:2px;background:var(--brand-gradient);margin-top:10px;}
+
+  /* Photo upload box */
+  .photo-upload-box{
+    border:1.5px dashed rgba(79,70,229,0.35);border-radius:var(--radius-sm);
+    padding:18px 22px;text-align:center;min-width:160px;background:#fff;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    transition:border-color .2s,background .2s;cursor:pointer;
+  }
+  .photo-upload-box:hover{border-color:var(--violet);background:var(--brand-gradient-soft);}
+  .photo-upload-box svg{width:28px;height:28px;color:var(--indigo);}
+  .photo-upload-box .pu-title{font-size:0.85rem;font-weight:600;color:var(--ink);}
+  .photo-upload-box .pu-sub{font-size:0.76rem;color:var(--slate-soft);}
+  .photo-upload-box .pu-btn{margin-top:4px;font-size:0.78rem;font-weight:700;color:var(--indigo);border:1.5px solid var(--indigo);border-radius:100px;padding:5px 16px;background:#fff;cursor:pointer;transition:all .2s;}
+  .photo-upload-box .pu-btn:hover{background:var(--brand-gradient);color:#fff;border-color:transparent;}
+
+  /* Section blocks */
+  .marksheet-body{padding:32px 40px;}
+  .form-section-label{
+    font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+    color:var(--indigo);margin-bottom:18px;display:flex;align-items:center;gap:8px;
+  }
+  .form-section-label svg{width:16px;height:16px;}
+
+  /* Form grid */
+  .form-row{display:grid;gap:16px;margin-bottom:16px;}
+  .form-row.cols-3{grid-template-columns:repeat(3,1fr);}
+  .form-row.cols-2{grid-template-columns:repeat(2,1fr);}
+  .form-row.cols-1{grid-template-columns:1fr;}
+
+  .form-field{display:flex;flex-direction:column;gap:5px;}
+  .form-field label{font-size:0.78rem;font-weight:600;color:var(--slate);display:none;}
+
+  .form-input{
+    width:100%;padding:11px 14px 11px 40px;
+    font-size:0.9rem;font-family:'Inter',sans-serif;
+    border:1.5px solid var(--line);border-radius:10px;
+    background:#fff;color:var(--ink);
+    transition:border-color .2s,box-shadow .2s;
+    outline:none;
+  }
+  .form-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,0.10);}
+  .form-input::placeholder{color:var(--slate-soft);}
+
+  .input-wrap{position:relative;}
+  .input-wrap .fi-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--slate-soft);pointer-events:none;}
+  .input-wrap select.form-input{appearance:none;padding-right:32px;cursor:pointer;}
+  .input-wrap .chevron{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--slate-soft);pointer-events:none;}
+
+  /* Marks table */
+  .marks-table-wrap{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:24px;}
+  .marks-table{width:100%;border-collapse:collapse;}
+  .marks-table thead tr{background:var(--brand-gradient);}
+  .marks-table thead th{padding:13px 18px;font-size:0.82rem;font-weight:700;color:#fff;text-align:left;letter-spacing:0.04em;}
+  .marks-table thead th:last-child{text-align:center;}
+  .marks-table tbody tr{border-bottom:1px solid var(--line);transition:background .15s;}
+  .marks-table tbody tr:last-child{border-bottom:none;}
+  .marks-table tbody tr:hover{background:#f8f6ff;}
+  .marks-table td{padding:12px 18px;font-size:0.88rem;color:var(--ink);}
+  .marks-table td:last-child{text-align:center;font-size:0.85rem;font-weight:600;color:var(--slate);}
+  .subject-cell{display:flex;align-items:center;gap:10px;}
+  .subject-cell svg{width:16px;height:16px;color:var(--indigo);flex-shrink:0;}
+  .marks-input{
+    width:100%;max-width:180px;padding:8px 12px;
+    font-size:0.88rem;font-family:'Inter',sans-serif;
+    border:1.5px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink);outline:none;
+    transition:border-color .2s,box-shadow .2s;
+    text-align:center;
+  }
+  .marks-input:focus{border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,0.10);}
+  .marks-input::placeholder{color:var(--slate-soft);}
+
+  /* Totals bar */
+  .totals-bar{
+    display:grid;grid-template-columns:1fr 1fr;gap:16px;
+    background:linear-gradient(135deg,#f8f6ff,#eef4ff);
+    border:1.5px solid var(--line);border-radius:14px;
+    padding:18px 24px;margin-bottom:28px;
+  }
+  .total-item{display:flex;align-items:center;gap:14px;}
+  .total-icon{width:40px;height:40px;border-radius:10px;background:var(--brand-gradient-soft);border:1.5px solid rgba(79,70,229,0.15);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .total-icon svg{width:20px;height:20px;color:var(--indigo);}
+  .total-label{font-size:0.76rem;font-weight:600;color:var(--slate-soft);margin-bottom:2px;}
+  .total-value{font-size:1.28rem;font-weight:700;color:var(--indigo);font-family:'Outfit',sans-serif;}
+
+  /* Submit */
+  .submit-row{display:flex;flex-direction:column;gap:10px;align-items:stretch;}
+  .ms-submit-btn{
+    width:100%;padding:16px;border-radius:12px;
+    background:var(--brand-gradient);color:#fff;
+    font-size:1rem;font-weight:700;font-family:'Outfit',sans-serif;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    border:none;cursor:pointer;box-shadow:var(--shadow-md);
+    transition:transform .25s,box-shadow .25s;
+  }
+  .ms-submit-btn:hover{transform:translateY(-2px);box-shadow:0 18px 40px rgba(124,58,237,0.30);}
+  .ms-submit-btn svg{width:18px;height:18px;}
+  .ms-security-note{text-align:center;font-size:0.78rem;color:var(--slate-soft);display:flex;align-items:center;justify-content:center;gap:6px;}
+  .ms-security-note svg{width:13px;height:13px;}
+
+  /* ===== STREAMS ===== */
+  .streams-section{padding:110px 0;}
+  .streams-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;position:relative;z-index:1;}
+  .stream-card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius-md);padding:34px 26px;display:flex;flex-direction:column;gap:14px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
+  .stream-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg);border-color:rgba(147,51,234,0.25);}
+  .stream-icon{width:54px;height:54px;border-radius:16px;background:var(--brand-gradient);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(124,58,237,0.26);transition:transform .3s ease;}
+  .stream-card:hover .stream-icon{transform:scale(1.08) rotate(-4deg);}
+  .stream-icon svg{width:26px;height:26px;color:#fff;}
+  .stream-card h3{font-size:1.12rem;font-weight:600;}
+  .stream-card p{font-size:0.87rem;color:var(--slate);line-height:1.6;flex-grow:1;}
+
+  /* ===== VIDEO ===== */
+  .video-section{padding:110px 0;}
+  .video-main{width:100%;max-width:1200px;margin:0 auto 30px auto;border-radius:20px;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,0.18);background:#000;}
+  .video-main video{width:100%;height:500px;display:block;object-fit:cover;}
+
+  /* ===== STORY ===== */
+  .story-section{padding:110px 0;}
+  .pw-story{width:100%;}
+  .pw-story #stage{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-lg);overflow:hidden;min-height:480px;position:relative;}
+  .pw-story .scene{display:none;flex-direction:column;align-items:center;padding:40px 32px;min-height:480px;}
+  .pw-story .scene.active{display:flex;}
+  .pw-story .speech-bubble{background:#fff;border-radius:16px;border:1.5px solid var(--line);padding:14px 18px;font-size:14px;color:var(--ink);line-height:1.6;max-width:320px;position:relative;margin-top:10px;box-shadow:var(--shadow-sm);}
+  .pw-story .speech-bubble.left::before{content:'';position:absolute;left:-10px;top:18px;border:6px solid transparent;border-right-color:var(--line);}
+  .pw-story .speech-bubble.right::before{content:'';position:absolute;right:-10px;top:18px;border:6px solid transparent;border-left-color:var(--line);}
+  .pw-story .speech-bubble.right::after{content:'';position:absolute;right:-8px;top:19.5px;border:5px solid transparent;border-left-color:#fff;}
+  .pw-story .speech-bubble.left::after{content:'';position:absolute;left:-8px;top:19.5px;border:5px solid transparent;border-right-color:#fff;}
+  .pw-story .char-row{display:flex;align-items:flex-start;gap:14px;width:100%;max-width:460px;margin-bottom:14px;}
+  .pw-story .char-row.right{flex-direction:row-reverse;}
+  .pw-story .avatar{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;border:2.5px solid #fff;box-shadow:var(--shadow-sm);}
+  .pw-story .avatar.student{background:var(--brand-gradient);}
+  .pw-story .avatar.friend{background:linear-gradient(135deg,var(--sky),#0ea5e9);}
+  .pw-story .avatar.pathwise{background:linear-gradient(135deg,var(--violet),#c026d3);}
+  .pw-story .scene-title{font-family:'Outfit',sans-serif;font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--indigo);margin-bottom:20px;display:flex;align-items:center;gap:8px;}
+  .pw-story .nav-row{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap;}
+  .pw-story .nav-btn{padding:11px 24px;border-radius:100px;border:1.5px solid var(--line);background:#fff;font-size:0.86rem;font-weight:600;color:var(--slate);cursor:pointer;transition:all .2s ease;}
+  .pw-story .nav-btn:hover{border-color:var(--violet);background:var(--brand-gradient-soft);color:var(--indigo);}
+  .pw-story .nav-btn.primary{background:var(--brand-gradient);color:#fff;border-color:transparent;box-shadow:var(--shadow-sm);}
+  .pw-story .nav-btn.primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);}
+  .pw-story .dots{display:flex;gap:7px;justify-content:center;margin-top:18px;}
+  .pw-story .dot{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .2s ease,transform .2s ease;}
+  .pw-story .dot.active{background:var(--indigo);transform:scale(1.2);}
+  .pw-story .result-card{background:#fbfaff;border-radius:var(--radius-md);border:1.5px solid var(--line);padding:20px 22px;width:100%;max-width:420px;margin-top:8px;}
+  .pw-story .result-section{margin-bottom:16px;}
+  .pw-story .result-label{font-size:0.7rem;font-weight:700;color:var(--slate-soft);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;}
+  .pw-story .pill-row{display:flex;gap:7px;flex-wrap:wrap;}
+  .pw-story .pill{padding:5px 12px;border-radius:20px;font-size:0.75rem;font-weight:600;}
+  .pw-story .pill.blue{background:var(--cloud);color:var(--indigo);}
+  .pw-story .pill.green{background:#e4faf0;color:#157a4d;}
+  .pw-story .pill.amber{background:#fff8e0;color:#a07800;}
+  .pw-story .pill.purple{background:#f3e8ff;color:var(--violet);}
+  .pw-story .score-bar{height:8px;border-radius:4px;background:var(--cloud);margin-top:4px;overflow:hidden;}
+  .pw-story .score-fill{height:100%;border-radius:4px;background:var(--brand-gradient);}
+  .pw-story .subject-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+  .pw-story .subject-name{font-size:0.82rem;color:var(--ink);width:110px;flex-shrink:0;}
+  .pw-story .subject-score{font-size:0.78rem;font-weight:700;color:var(--indigo);margin-left:auto;flex-shrink:0;}
+  .pw-story .thinking-dots span{animation:pwBlink 1.2s infinite;font-size:20px;color:var(--indigo);}
+  .pw-story .thinking-dots span:nth-child(2){animation-delay:0.2s;}
+  .pw-story .thinking-dots span:nth-child(3){animation-delay:0.4s;}
+  @keyframes pwBlink{0%,80%,100%{opacity:.2;}40%{opacity:1;}}
+  .pw-story .thought-cloud{background:var(--cloud);border:1.5px dashed rgba(79,70,229,0.3);border-radius:14px;padding:14px 16px;max-width:300px;margin-top:10px;}
+  .pw-story .thought-item{font-size:0.82rem;color:var(--slate);margin-bottom:7px;display:flex;gap:8px;align-items:flex-start;}
+  .pw-story .thought-item::before{content:'?';color:var(--violet);font-weight:700;flex-shrink:0;}
+  .pw-story .highlight-box{background:var(--brand-gradient);border-radius:var(--radius-md);padding:22px 26px;color:#fff;max-width:420px;width:100%;margin-top:10px;box-shadow:var(--shadow-md);}
+  .pw-story .highlight-box h3{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:8px;}
+  .pw-story .highlight-box p{font-size:0.86rem;opacity:0.92;line-height:1.65;}
+  .pw-story .scene-num{position:absolute;top:18px;right:22px;font-size:0.74rem;font-weight:600;color:var(--slate-soft);}
+  .pw-story .emoji-bg{font-size:54px;margin-bottom:10px;}
+  .pw-story .split-row{display:flex;gap:14px;width:100%;max-width:420px;}
+  .pw-story .mini-card{flex:1;background:#fff;border-radius:14px;border:1.5px solid var(--line);padding:14px 16px;}
+  .pw-story .mini-card-title{font-size:0.78rem;font-weight:700;color:var(--indigo);margin-bottom:8px;}
+  .pw-story .mini-card-item{font-size:0.78rem;color:var(--slate);margin-bottom:5px;display:flex;gap:6px;}
+  .pw-story .mini-card-item::before{content:'→';color:var(--violet);}
+
+  /* ===== FOOTER ===== */
+  footer{background:linear-gradient(155deg,#181638 0%,#2B1F66 48%,#3F1F75 100%);color:#E8E5FA;padding:80px 0 0;position:relative;overflow:hidden;}
+  footer::before{content:'';position:absolute;top:-160px;right:-100px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(147,51,234,0.25),transparent 70%);}
+  .footer-grid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:60px;position:relative;z-index:1;padding-bottom:54px;border-bottom:1px solid rgba(255,255,255,0.12);}
+  .footer-logo-block{display:flex;flex-direction:column;gap:18px;}
+  .footer-logo-row{display:flex;align-items:center;gap:11px;}
+  .footer-logo-block p{font-size:0.9rem;line-height:1.7;color:#C9C4E8;max-width:300px;}
+  .footer-wordmark{font-family:'Outfit',sans-serif;font-size:1.22rem;font-weight:800;color:#ffffff;letter-spacing:0.06em;}
+  .footer-img-placeholder img{width:100%;max-width:280px;aspect-ratio:16/9;border-radius:16px;border:1.5px dashed rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:center;font-size:0.78rem;color:#9C95C9;font-weight:500;}
+  .social-row{display:flex;gap:10px;margin-top:6px;}
+  .social-row a{width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.18);display:flex;align-items:center;justify-content:center;transition:all .25s ease;}
+  .social-row a:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.4);transform:translateY(-3px);}
+  .social-row svg{width:16px;height:16px;color:#E8E5FA;}
+  .footer-col h4{font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:600;color:#fff;margin-bottom:18px;}
+  .footer-col p{font-size:0.88rem;line-height:1.75;color:#C9C4E8;margin-bottom:18px;}
+  .footer-col ul{display:flex;flex-direction:column;gap:11px;}
+  .footer-col li a{font-size:0.88rem;color:#C9C4E8;transition:color .2s ease;}
+  .footer-col li a:hover{color:#fff;}
+  .contact-item{display:flex;align-items:flex-start;gap:10px;font-size:0.88rem;color:#C9C4E8;margin-bottom:14px;}
+  .contact-item svg{width:17px;height:17px;color:#A9A0E8;flex-shrink:0;margin-top:2px;}
+  .footer-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:26px 0 30px;position:relative;z-index:1;font-size:0.82rem;color:#9C95C9;}
+  .footer-bottom .tag{background:rgba(255,255,255,0.08);padding:6px 14px;border-radius:100px;font-weight:600;color:#C9C4E8;}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  @media(max-width:1080px){
+    .streams-grid{grid-template-columns:repeat(2,1fr);}
+    .footer-grid{grid-template-columns:1fr;gap:44px;}
+    .marksheet-header{flex-direction:column;}
+    .form-row.cols-3{grid-template-columns:repeat(2,1fr);}
+  }
+  @media(max-width:780px){
+    nav.main-nav{display:none;}
+    .nav-toggle{display:flex;}
+    .marksheet-header{padding:24px 24px 20px;}
+    .marksheet-body{padding:24px 24px;}
+    .form-row.cols-3,.form-row.cols-2{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){
+    .section-inner{padding:0 20px;}
+    .streams-grid{grid-template-columns:1fr;}
+    .footer-bottom{flex-direction:column;align-items:flex-start;}
+    .video-main video{height:220px;}
+    .pw-story .scene{padding:30px 18px;}
+    .pw-story .split-row{flex-direction:column;}
+    .pw-story .char-row,.pw-story .char-row.right{max-width:100%;}
+    .totals-bar{grid-template-columns:1fr;}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important;}html{scroll-behavior:auto;}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="siteHeader">
+  <div class="nav-wrap">
+    <a href="#" class="logo">
+      <div class="logo-circle">
+        <img src="{{ url_for('static',filename='dup.jpg')}}">
+      </div>
+      <span class="logo-wordmark">PATHWISE</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary">
+      <a href="#home" class="nav-link">Home<span class="accent">-PW</span></a>
+      <a href="#upload" class="nav-link">Details</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="signup-btn">LogOut</button>
+      <button class="nav-toggle" aria-label="Open menu" id="navToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero-banner" id="home">
+  <img src="{{ url_for('static',filename='stud.png')}}">
+</section>
+
+
+
+<!-- MARKSHEET ENTRY SECTION (replaces old upload section) -->
+<section class="marksheet-section bg-cloud" id="upload">
+  <div class="section-inner">
+
+    <div class="head-row reveal">
+      <span class="eyebrow">10th Marks Analysis</span>
+      <p style="color:var(--slate);font-size:1.02rem;line-height:1.7;">
+        Enter your subject marks to analyze your academic strengths and discover
+        the most suitable stream for Classes 11 and 12.
+      </p>
+    </div>
+
+    <div class="marksheet-card reveal">
+
+      <!-- Card Header -->
+      <div class="marksheet-header">
+        <div class="marksheet-header-left">
+          <div class="ms-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+              <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+            </svg>
+          </div>
+          <div class="ms-header-text">
+            <h2>10th Standard Marksheet Entry</h2>
+            <p>Enter your academic details carefully. This will help us analyze your performance and suggest the best streams.</p>
+            <div class="ms-accent-bar"></div>
+          </div>
+        </div>
+
+        <!-- Photo Upload -->
+        
+      </div>
+
+      <!-- Card Body -->
+      <div class="marksheet-body">
+
+        <!-- Student Details -->
+        <div class="form-section-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Student Details
+        </div>
+
+        <form action="/submit_marksheet" method="POST" id="marksheetForm">
+
+          <div class="form-row cols-3">
+            <div class="form-field">
+              <div class="input-wrap">
+                <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" name="full_name" class="form-input" placeholder="Full Name" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <div class="input-wrap">
+                <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-4 0v2"/><path d="M12 12v4"/><path d="M8 12v1"/><path d="M16 12v1"/></svg>
+                <input type="text" name="roll_number" class="form-input" placeholder="Roll Number" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <div class="input-wrap">
+                <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <select name="completed_class" class="form-input">
+                  <option value="" disabled selected>Completed Class</option>
+                  <option value="10">Class 10</option>
+                  <option value="10_state">Class 10 (State Board)</option>
+                  <option value="10_cbse">Class 10 (CBSE)</option>
+                  <option value="10_icse">Class 10 (ICSE)</option>
+                </select>
+                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-row cols-2" style="margin-bottom:28px;">
+            <div class="form-field">
+              <div class="input-wrap">
+                <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <input type="text" name="school_name" class="form-input" placeholder="School Name" required>
+              </div>
+            </div>
+            <div class="form-field">
+              <div class="input-wrap">
+                <svg class="fi-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <input type="date" name="dob" class="form-input" placeholder="Date of Birth" style="padding-left:40px;">
+              </div>
+            </div>
+          </div>
+
+          <!-- Subject Marks -->
+          <div class="form-section-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            Subject Marks <span style="font-weight:400;color:var(--slate-soft);text-transform:none;letter-spacing:0;font-size:0.78rem;">(Out of 100)</span>
+          </div>
+
+          <div class="marks-table-wrap">
+            <table class="marks-table">
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Marks Obtained</th>
+                  <th>Out of</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <div class="subject-cell">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                      Tamil
+                    </div>
+                  </td>
+                  <td><input type="number" name="tamil" class="marks-input" placeholder="Enter Tamil marks" min="0" max="100" oninput="updateTotals()"></td>
+                  <td>100</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="subject-cell">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                      English
+                    </div>
+                  </td>
+                  <td><input type="number" name="english" class="marks-input" placeholder="Enter English marks" min="0" max="100" oninput="updateTotals()"></td>
+                  <td>100</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="subject-cell">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                      Mathematics
+                    </div>
+                  </td>
+                  <td><input type="number" name="mathematics" class="marks-input" placeholder="Enter Mathematics marks" min="0" max="100" oninput="updateTotals()"></td>
+                  <td>100</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="subject-cell">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-11V2"/><path d="M9 2h6"/></svg>
+                      Science
+                    </div>
+                  </td>
+                  <td><input type="number" name="science" class="marks-input" placeholder="Enter Science marks" min="0" max="100" oninput="updateTotals()"></td>
+                  <td>100</td>
+                </tr>
+                <tr>
+                  <td>
+                    <div class="subject-cell">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                      Social Science
+                    </div>
+                  </td>
+                  <td><input type="number" name="social_science" class="marks-input" placeholder="Enter Social Science marks" min="0" max="100" oninput="updateTotals()"></td>
+                  <td>100</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Totals -->
+          <div class="totals-bar">
+            <div class="total-item">
+              <div class="total-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              </div>
+              <div>
+                <div class="total-label">Total Marks</div>
+                <div class="total-value" id="totalMarks">0 / 500</div>
+              </div>
+            </div>
+            <div class="total-item">
+              <div class="total-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+              </div>
+              <div>
+                <div class="total-label">Percentage (Average)</div>
+                <div class="total-value" id="totalPercent">0.00%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <div class="submit-row">
+            <button type="submit" class="ms-submit-btn" id="submitBtn">
+              Submit Marksheet
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+            <p class="ms-security-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Your data is secure and will only be used for academic guidance.
+            </p>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- STREAMS -->
+<section class="streams-section bg-white">
+  <div class="section-inner">
+    <div class="head-row center reveal">
+      <span class="eyebrow">Stream recommendations</span>
+      <h2 style="font-size:2.1rem;font-weight:700;">Find The Stream That Fits You</h2>
+    </div>
+    <div class="streams-grid">
+      <div class="stream-card reveal">
+        <div class="stream-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-5-11V2"/><path d="M9 2h6"/><path d="M6 16h12"/></svg></div>
+        <h3>Science</h3>
+        <p>For curious minds drawn to Physics, Chemistry and Biology — a path toward engineering, medicine and research careers.</p>
+        <a href="#" class="btn-text">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="stream-card reveal">
+        <div class="stream-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <h3>Commerce</h3>
+        <p>For students interested in business, finance and the economy — a strong foundation for management and CA/CS careers.</p>
+        <a href="#" class="btn-text">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="stream-card reveal">
+        <div class="stream-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3"/><path d="M16 9l4 3-4 3"/><path d="M13 6l-2 12"/></svg></div>
+        <h3>Computer Science</h3>
+        <p>For logical thinkers who enjoy problem-solving — a gateway to coding, software development and technology careers.</p>
+        <a href="#" class="btn-text">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+      <div class="stream-card reveal">
+        <div class="stream-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9c0 1.5 1.5 1 1.5 2.5S9 13 9 14.5"/><circle cx="9" cy="9" r=".6" fill="#fff" stroke="none"/><circle cx="15" cy="9" r=".6" fill="#fff" stroke="none"/><circle cx="15" cy="14" r=".6" fill="#fff" stroke="none"/></svg></div>
+        <h3>Business-Maths</h3>
+        <p>For logical and problem-solving minds — explore business mathematics, quantitative analysis, statistics, and financial decision-making in depth.</p>
+        <a href="#" class="btn-text">Learn More <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STORY WALKTHROUGH -->
+<section class="story-section bg-cloud" id="story">
+  <div class="section-inner">
+    <div class="head-row center reveal">
+      <span class="eyebrow">See it in action</span>
+      <h2 style="font-size:2.1rem;font-weight:700;">Arjun's Pathwise Journey</h2>
+      <p style="color:var(--slate);font-size:1.02rem;line-height:1.7;max-width:560px;margin:0 auto;">A short interactive story showing exactly how Pathwise turns a 10th marksheet into a clear stream, college and career roadmap. Tap through the scenes below.</p>
+    </div>
+
+    <div class="pw-story reveal">
+      <div id="stage">
+        <div class="scene-num" id="sceneNum">1 / 6</div>
+
+        <!-- Scene 1: Intro -->
+        <div class="scene active" id="s1">
+          <div class="scene-title">🎓 The story begins</div>
+          <div class="emoji-bg">🎉</div>
+          <div style="text-align:center; max-width:340px;">
+            <p style="font-size:22px; font-weight:600; color:var(--ink); margin-bottom:10px; font-family:'Outfit',sans-serif;">Arjun just passed 10th grade!</p>
+            <p style="font-size:14px; color:var(--slate); line-height:1.7;">He scored well in his board exams and is now thinking about what to choose in 11th & 12th — a decision that will shape his entire future.</p>
+          </div>
+          <div class="char-row" style="margin-top:20px; justify-content:center;">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div class="avatar student">👦</div>
+              <span style="font-size:12px; color:var(--slate-soft);">Arjun</span>
+            </div>
+          </div>
+          <div class="nav-row">
+            <button class="nav-btn primary" onclick="pwGoTo(2)">See what Arjun is thinking →</button>
+          </div>
+        </div>
+
+        <!-- Scene 2 -->
+        <div class="scene" id="s2">
+          <div class="scene-title">😕 What should I choose?</div>
+          <div class="char-row">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div class="avatar student">👦</div>
+              <span style="font-size:11px; color:var(--slate-soft);">Arjun</span>
+            </div>
+            <div>
+              <div class="speech-bubble left">I just got my 10th results but now I'm totally confused... 😕</div>
+              <div class="thought-cloud" style="margin-top:10px;">
+                <div class="thought-item">Science or Commerce or Arts?</div>
+                <div class="thought-item">What career will I get?</div>
+                <div class="thought-item">Which college will take me?</div>
+                <div class="thought-item">Am I making the right choice?</div>
+              </div>
+            </div>
+          </div>
+          <div class="nav-row">
+            <button class="nav-btn" onclick="pwGoTo(1)">← Back</button>
+            <button class="nav-btn primary" onclick="pwGoTo(3)">Then a friend arrives →</button>
+          </div>
+        </div>
+
+        <!-- Scene 3 -->
+        <div class="scene" id="s3">
+          <div class="scene-title">👋 A friend has a solution</div>
+          <div class="char-row">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div class="avatar student">👦</div>
+              <span style="font-size:11px; color:var(--slate-soft);">Arjun</span>
+            </div>
+            <div class="speech-bubble left">I have no idea what stream to pick. What if I choose wrong?</div>
+          </div>
+          <div class="char-row right" style="margin-top:8px;">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div class="avatar friend">🧑</div>
+              <span style="font-size:11px; color:var(--slate-soft);">Riya</span>
+            </div>
+            <div class="speech-bubble right">Hey Arjun! I had the same problem. Then I found <strong>Pathwise</strong> — an AI-powered app that analyses your 10th marks and gives you a complete roadmap! 🚀</div>
+          </div>
+          <div class="nav-row">
+            <button class="nav-btn" onclick="pwGoTo(2)">← Back</button>
+            <button class="nav-btn primary" onclick="pwGoTo(4)">See Pathwise in action →</button>
+          </div>
+        </div>
+
+        <!-- Scene 4 -->
+        <div class="scene" id="s4">
+          <div class="scene-title">🤖 Pathwise AI analyses the marksheet</div>
+          <div class="result-card">
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--line);">
+              <div style="width:38px;height:38px;border-radius:10px;background:var(--brand-gradient);display:flex;align-items:center;justify-content:center;font-size:18px;">✨</div>
+              <div>
+                <div style="font-size:14px;font-weight:600;color:var(--ink);font-family:'Outfit',sans-serif;">Pathwise AI</div>
+                <div style="font-size:12px;color:var(--slate-soft);">Analysing Arjun's 10th marksheet...</div>
+              </div>
+              <div class="thinking-dots" style="margin-left:auto;"><span>●</span><span>●</span><span>●</span></div>
+            </div>
+            <div class="result-section">
+              <div class="result-label">Subject performance</div>
+              <div class="subject-row"><span class="subject-name">Mathematics</span><div class="score-bar" style="flex:1"><div class="score-fill" style="width:88%"></div></div><span class="subject-score">88%</span></div>
+              <div class="subject-row"><span class="subject-name">Science</span><div class="score-bar" style="flex:1"><div class="score-fill" style="width:82%"></div></div><span class="subject-score">82%</span></div>
+              <div class="subject-row"><span class="subject-name">English</span><div class="score-bar" style="flex:1"><div class="score-fill" style="width:74%; background:var(--sky);"></div></div><span class="subject-score">74%</span></div>
+              <div class="subject-row"><span class="subject-name">Social Science</span><div class="score-bar" style="flex:1"><div class="score-fill" style="width:68%; background:var(--slate-soft);"></div></div><span class="subject-score">68%</span></div>
+            </div>
+            <div class="result-section">
+              <div class="result-label">AI insight</div>
+              <div style="font-size:13px;color:var(--slate);background:var(--cloud);border-radius:10px;padding:12px 14px;line-height:1.6;">Strong in <strong>Maths &amp; Science</strong> — you are best suited for the <strong>Science stream</strong> with PCM or PCB.</div>
+            </div>
+          </div>
+          <div class="nav-row">
+            <button class="nav-btn" onclick="pwGoTo(3)">← Back</button>
+            <button class="nav-btn primary" onclick="pwGoTo(5)">See the roadmap →</button>
+          </div>
+        </div>
+
+        <!-- Scene 5 -->
+        <div class="scene" id="s5">
+          <div class="scene-title">🗺️ Your personalised roadmap</div>
+          <div class="result-card">
+            <div style="font-size:14px;font-weight:600;color:var(--ink);margin-bottom:14px;font-family:'Outfit',sans-serif;">Arjun's Pathwise Roadmap</div>
+            <div class="split-row" style="margin-bottom:12px;">
+              <div class="mini-card">
+                <div class="mini-card-title">📚 11th &amp; 12th</div>
+                <div class="mini-card-item">Physics</div>
+                <div class="mini-card-item">Chemistry</div>
+                <div class="mini-card-item">Maths (PCM)</div>
+                <div class="mini-card-item">Computer Science</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-title">🎓 Entrance Exams</div>
+                <div class="mini-card-item">JEE Main</div>
+                <div class="mini-card-item">JEE Advanced</div>
+                <div class="mini-card-item">BITSAT</div>
+                <div class="mini-card-item">MHT-CET</div>
+              </div>
+            </div>
+            <div class="split-row" style="margin-bottom:12px;">
+              <div class="mini-card">
+                <div class="mini-card-title">🏛️ Top Colleges</div>
+                <div class="mini-card-item">IIT Bombay</div>
+                <div class="mini-card-item">NIT Pune</div>
+                <div class="mini-card-item">BITS Pilani</div>
+                <div class="mini-card-item">VIT Vellore</div>
+              </div>
+              <div class="mini-card">
+                <div class="mini-card-title">💼 Career Paths</div>
+                <div class="mini-card-item">Software Engineer</div>
+                <div class="mini-card-item">Data Scientist</div>
+                <div class="mini-card-item">Mechanical Eng.</div>
+                <div class="mini-card-item">Civil Engineer</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--slate-soft);text-align:center;">Powered by Pathwise AI ✨ — based on your 10th marksheet</div>
+          </div>
+          <div class="nav-row">
+            <button class="nav-btn" onclick="pwGoTo(4)">← Back</button>
+            <button class="nav-btn primary" onclick="pwGoTo(6)">See Arjun's reaction →</button>
+          </div>
+        </div>
+
+        <!-- Scene 6 -->
+        <div class="scene" id="s6">
+          <div class="scene-title">🌟 Arjun's future is clear!</div>
+          <div class="char-row">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div class="avatar student">👦</div>
+              <span style="font-size:11px; color:var(--slate-soft);">Arjun</span>
+            </div>
+            <div class="speech-bubble left">Wow! Pathwise showed me exactly what to study, which exams to crack, and which colleges to target. I'm not confused anymore! 🙌</div>
+          </div>
+          <div class="char-row right" style="margin-top:8px;">
+            <div style="display:flex; flex-direction:column; align-items:center; gap:6px;">
+              <div class="avatar friend">🧑</div>
+              <span style="font-size:11px; color:var(--slate-soft);">Riya</span>
+            </div>
+            <div class="speech-bubble right">Exactly! Pathwise turns your marks into a clear future plan. Your dream college is closer than you think! 🎯</div>
+          </div>
+          <div class="highlight-box" style="margin-top:14px;">
+            <h3>Try Pathwise today</h3>
+            <p>Upload your 10th marksheet → Get your AI-powered stream, college &amp; career roadmap in seconds.</p>
+            <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+              <span class="pill blue" style="background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.4);">✅ Instant AI analysis</span>
+              <span class="pill blue" style="background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.4);">🗺️ Personalised roadmap</span>
+              <span class="pill blue" style="background:rgba(255,255,255,0.2); color:#fff; border:1px solid rgba(255,255,255,0.4);">🏛️ College shortlist</span>
+            </div>
+          </div>
+          <div class="nav-row">
+            <button class="nav-btn" onclick="pwGoTo(5)">← Back</button>
+            <button class="nav-btn primary" onclick="pwGoTo(1)">↺ Watch again</button>
+          </div>
+        </div>
+
+        <div class="dots" style="position:absolute; bottom:14px; left:50%; transform:translateX(-50%);">
+          <div class="dot active" id="d1"></div>
+          <div class="dot" id="d2"></div>
+          <div class="dot" id="d3"></div>
+          <div class="dot" id="d4"></div>
+          <div class="dot" id="d5"></div>
+          <div class="dot" id="d6"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="section-inner">
+    <div class="footer-grid">
+      <div class="footer-logo-block">
+        <div class="footer-logo-row">
+          <div class="logo-circle" style="width:44px;height:44px;">
+            <img src="{{ url_for('static',filename='dup.jpg')}}" alt="Pathwise Logo">
+          </div>
+          <span class="footer-wordmark">PATHWISE</span>
+        </div>
+        <p>Guiding Class 10 students toward the right stream, the right subjects, and the future they're meant for.</p>
+        <div class="footer-img-placeholder"><img src="{{ url_for('static',filename='avator.jpeg')}}"></div>
+        <div class="social-row">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 10v7M7 7v.01M12 17v-4.5a2 2 0 0 1 4 0V17M12 10v7"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M10.5 9.5l5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>About Pathwise</h4>
+        <p>Pathwise helps Class 10 students turn their marksheet into a clear, confident decision about Class 11 — analysing strengths, recommending streams, and guiding every next step.</p>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#upload">Upload Marksheet</a></li>
+          <li><a href="#demo">Video Hub</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <div class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg><span>pathwise@gmail.com</span></div>
+        <div class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.94.36 1.86.67 2.74a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.34-1.34a2 2 0 0 1 2.11-.45c.88.31 1.8.54 2.74.67A2 2 0 0 1 22 16.92z"/></svg><span>+91 9042003012</span></div>
+        <div class="contact-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Chennai, Tamil Nadu, India</span></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pathwise. All rights reserved.</span>
+      <span class="tag">Built for Class 10 students</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 12));
+
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.querySelector('.main-nav');
+  navToggle.addEventListener('click', () => {
+    const isOpen = mainNav.style.display === 'flex';
+    mainNav.style.display = isOpen ? 'none' : 'flex';
+    mainNav.style.position = 'absolute';
+    mainNav.style.top = 'var(--header-h)';
+    mainNav.style.left = '0';
+    mainNav.style.right = '0';
+    mainNav.style.flexDirection = 'column';
+    mainNav.style.background = '#dbeafe';
+    mainNav.style.padding = '14px';
+    mainNav.style.borderBottom = '1px solid #bfdbfe';
+    mainNav.style.boxShadow = '0 8px 24px rgba(0,0,0,0.1)';
+  });
+
+  // Live totals calculation
+  function updateTotals() {
+    const fields = ['tamil','english','mathematics','science','social_science'];
+    let total = 0, count = 0;
+    fields.forEach(f => {
+      const val = parseFloat(document.querySelector('[name="'+f+'"]').value);
+      if (!isNaN(val) && val >= 0 && val <= 100) { total += val; count++; }
+    });
+    document.getElementById('totalMarks').textContent = total.toFixed(0) + ' / 500';
+    document.getElementById('totalPercent').textContent = count > 0 ? (total / 5).toFixed(2) + '%' : '0.00%';
+  }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => { entries.forEach(entry => { if(entry.isIntersecting){ entry.target.classList.add('in-view'); io.unobserve(entry.target); } }); }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Story walkthrough
+  let pwCur = 1;
+  function pwGoTo(n) {
+    document.getElementById('s'+pwCur).classList.remove('active');
+    document.getElementById('d'+pwCur).classList.remove('active');
+    pwCur = n;
+    document.getElementById('s'+pwCur).classList.add('active');
+    document.getElementById('d'+pwCur).classList.add('active');
+    document.getElementById('sceneNum').textContent = pwCur + ' / 6';
+  }
+</script>
+</body>
+</html>

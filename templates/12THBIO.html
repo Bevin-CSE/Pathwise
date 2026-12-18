@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PATHWISE - 12th Standard Academic Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy-header: #071B4D;
+            --bg-light: #F4F7FC;
+            --primary-gradient: linear-gradient(135deg, #3B82F6, #8B5CF6);
+            --purple-gradient: linear-gradient(135deg, #7C3AED, #A78BFA);
+            --text-dark: #1E293B;
+            --text-muted: #64748B;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --border-color: #E2E8F0;
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- 1. STICKY HEADER --- */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: var(--navy-header);
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-circle {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #60A5FA, #3B82F6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 1.3rem;
+            box-shadow: 0 0 12px rgba(59, 130, 246, 0.5);
+        }
+
+        .logo-text {
+            color: white;
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+        }
+
+        .header-center {
+            color: #93C5FD;
+            font-weight: 600;
+            font-size: 1.1rem;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 8px 20px;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+
+        .header-right .btn-back {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 10px 22px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .header-right .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* --- LAYOUT WRAPPER --- */
+        .wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        /* --- 2. SIDEBAR --- */
+        aside {
+            width: 280px;
+            background-color: white;
+            border-right: 1px solid var(--border-color);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            background: var(--purple-gradient);
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.25);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .sidebar-item i {
+            font-size: 1.2rem;
+        }
+
+        /* --- MAIN CONTENT WINDOW --- */
+        main {
+            flex: 1;
+            padding: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* --- 4. PAGE TITLE --- */
+        .page-title-area {
+            margin-bottom: 35px;
+        }
+
+        .badge-group {
+            display: inline-block;
+            background: rgba(59, 130, 246, 0.1);
+            color: #2563EB;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .main-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+
+        .main-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* --- CORE CARD LAYOUT --- */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border: 1px solid white;
+            border-radius: var(--radius);
+            box-shadow: var(--card-shadow);
+            padding: 35px;
+            margin-bottom: 35px;
+        }
+
+        /* --- 5. STUDENT INFORMATION CARD --- */
+        .student-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 240px;
+            gap: 40px;
+        }
+
+        @media (max-width: 900px) {
+            .student-info-grid {
+                grid-template-columns: 1fr;
+            }
+            .photo-upload-wrapper {
+                margin: 0 auto;
+            }
+        }
+
+        .form-fields-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        @media (max-width: 600px) {
+            .form-fields-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .input-group input {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            background-color: #F8FAFC;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #3B82F6;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .input-group input[readonly] {
+            background-color: #E2E8F0;
+            color: #64748B;
+            font-weight: 600;
+            cursor: not-allowed;
+        }
+
+        /* Photo Upload UI */
+        .photo-upload-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-box {
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            border: 3px dashed #CBD5E1;
+            background-color: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .photo-box:hover {
+            border-color: #3B82F6;
+            background-color: #EFF6FF;
+        }
+
+        .photo-box i {
+            color: #94A3B8;
+            margin-bottom: 6px;
+        }
+
+        .photo-box span {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #64748B;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: none;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* --- 6. MARKS GRID AREA --- */
+        .marks-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 35px;
+            align-items: start;
+        }
+
+        @media (max-width: 1100px) {
+            .marks-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Table Styling */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .marks-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .marks-table th {
+            padding: 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            border-bottom: 2px solid var(--border-color);
+            letter-spacing: 0.5px;
+        }
+
+        .marks-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .subject-name {
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subject-name i {
+            color: #3B82F6;
+            width: 20px;
+        }
+
+        .input-mark {
+            width: 100px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background-color: #F8FAFC;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--text-dark);
+        }
+
+        .input-mark:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            background-color: white;
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+        }
+
+        .out-of-badge {
+            background-color: #E2E8F0;
+            color: #475569;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Real-Time Live Calculation Panel */
+        .live-panel {
+            background: linear-gradient(135deg, #1E1B4B, #0F172A);
+            color: white;
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .live-panel-title {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #F1F5F9;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .live-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .live-label {
+            font-size: 0.95rem;
+            color: #94A3B8;
+            font-weight: 600;
+        }
+
+        .live-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #F8FAFC;
+        }
+
+        .live-row.cutoff-row {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 16px;
+            border-radius: 12px;
+            border-left: 4px solid #A78BFA;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 10px;
+            margin-bottom: 0;
+        }
+
+        .live-row.cutoff-row .live-label {
+            color: #C084FC;
+            font-weight: 700;
+        }
+
+        .live-row.cutoff-row .live-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* --- 10. SUMMARY CARDS --- */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 800px) {
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .summary-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--card-shadow);
+            border-top: 5px solid transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .summary-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary-gradient);
+        }
+
+        .summary-card.cutoff-card::before {
+            background: var(--purple-gradient);
+        }
+
+        .summary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .summary-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .summary-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .card-blue .summary-icon {
+            background-color: #EFF6FF;
+            color: #3B82F6;
+        }
+
+        .card-purple .summary-icon {
+            background-color: #F5F3FF;
+            color: #7C3AED;
+        }
+
+        .summary-value {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        /* --- 11. SUBMIT BUTTON --- */
+        .submit-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .btn-submit {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 16px 45px;
+            border-radius: 14px;
+            font-size: 1.15rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(124, 58, 237, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -5px rgba(124, 58, 237, 0.5);
+            filter: brightness(1.05);
+        }
+
+        .btn-submit:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-circle">P</div>
+            <div class="logo-text">PATHWISE</div>
+        </div>
+        <div class="header-center">
+            Biology
+        </div>
+        <div class="header-right">
+            <a href="/dashboard12" class="btn-back">← Back to Dashboard</a>
+                        <!-- <a href="/12th" class="btn-back">← Back to Dashboard</a> -->
+
+        </div>
+    </header>
+
+    <div class="wrapper">
+        <aside>
+            <ul class="sidebar-menu">
+                <li class="sidebar-item">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    Academic Profile
+                </li>
+            </ul>
+        </aside>
+<form action="/submit_bio" method="POST">
+        <main>
+           {% if not result%}
+            <div class="page-title-area">
+                <div class="badge-group">12th Standard Academic Profile</div>
+                <h1 class="main-title">Biology Group</h1>
+
+            </div>
+
+            <div class="glass-card">
+                <div class="student-info-grid">
+                    <div class="form-fields-container">
+                        <div class="input-group">
+                            <label for="first-name">First Name</label>
+<input type="text"
+       id="first-name"
+       name="first_name"
+       placeholder="John"
+       required>                           </div>
+                        <div class="input-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" name="last_name" placeholder="Doe"required>
+                        </div>
+                        <div class="input-group">
+                            <label for="dob">Date of Birth</label>
+                            <input type="date" id="dob"name="dob"required>
+                        </div>
+                        <div class="input-group">
+                            <label for="age">Age</label>
+                            <input type="number" id="age" name="age" placeholder="17" min="15" max="25"required>
+                        </div>
+                        <div class="input-group" style="grid-column: span 2;">
+                            <label for="school-name">School Name</label>
+<input type="text"
+       id="school-name"
+       name="school_name"
+       placeholder="Enter your high school name"
+       required>                         </div>
+                        <div class="input-group" style="grid-column: span 2;">
+                            <label for="completed-course">Completed Course</label>
+                            <input type="text" id="completed-course" value="12th Standard" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="photo-upload-wrapper">
+                        <div class="photo-box" onclick="document.getElementById('file-input').click()">
+                            <i class="fa-solid fa-cloud-arrow-up fa-2x"></i>
+                            <span>Upload Student Photo</span>
+                            <img id="photo-preview" src="" alt="Profile Image Preview">
+                        </div>
+                        <input type="file" id="file-input" accept="image/*">
+                    </div>
+                </div>
+            </div>
+
+            <div class="marks-layout">
+                <div class="glass-card" style="margin-bottom: 0;">
+                    <div class="table-responsive">
+                        <table class="marks-table">
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Marks Obtained</th>
+                                    <th>Out Of</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><div class="subject-name"><i class="fa-solid fa-language"></i> Tamil</div></td>
+                                    <td><input type="number" class="input-mark" id="mark-tamil" name="tamil"min="0" max="100" placeholder="0" required></td>
+                                    <td><span class="out-of-badge">100</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="subject-name"><i class="fa-solid fa-b"></i> English</div></td>
+                                    <td><input type="number" class="input-mark" id="mark-english" name="english"min="0" max="100" placeholder="0" required></td>
+                                    <td><span class="out-of-badge">100</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="subject-name"><i class="fa-solid fa-calculator"></i> Mathematics</div></td>
+                                    <td><input type="number" class="input-mark" id="mark-maths" name="maths"min="0" max="100" placeholder="0" required></td>
+                                    <td><span class="out-of-badge">100</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="subject-name"><i class="fa-solid fa-atom"></i> Physics</div></td>
+                                    <td><input type="number" class="input-mark" id="mark-physics" name="physics"min="0" max="100" placeholder="0" required></td>
+                                    <td><span class="out-of-badge">100</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="subject-name"><i class="fa-solid fa-flask-vial"></i> Chemistry</div></td>
+                                    <td><input type="number" class="input-mark" id="mark-chemistry" name="chemistry"min="0" max="100" placeholder="0" required></td>
+                                    <td><span class="out-of-badge">100</span></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="subject-name"><i class="fa-solid fa-laptop-code"></i> Biology</div></td>
+                                    <td><input type="number" class="input-mark" id="mark-biology" name="biology"min="0" max="100" placeholder="0" required></td>
+                                    <td><span class="out-of-badge">100</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="live-panel">
+                    <div class="live-panel-title">
+                        <i class="fa-solid fa-chart-line"></i> Real-time Matrix
+                    </div>
+                    <div class="live-row">
+                        <div class="live-label">Total Computed</div>
+                        <div class="live-value" id="live-total">0 / 600</div>
+                    </div>
+                    <div class="live-row">
+                        <div class="live-label">Percentage Status</div>
+                        <div class="live-value" id="live-percentage">0.00%</div>
+                    </div>
+                    <div class="live-row cutoff-row">
+                        <div class="live-label">Engineering Cutoff (TNEA)</div>
+                        <div class="live-value" id="live-cutoff">0.00 / 200</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-grid" style="margin-top: 35px;">
+                <div class="summary-card card-blue">
+                    <div class="summary-header">
+                        <span class="summary-title">Total Marks</span>
+                        <div class="summary-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                    </div>
+                    <div class="summary-value" id="card-total">0</div>
+                </div>
+                <div class="summary-card card-blue">
+                    <div class="summary-header">
+                        <span class="summary-title">Percentage</span>
+                        <div class="summary-icon"><i class="fa-solid fa-percent"></i></div>
+                    </div>
+                    <div class="summary-value" id="card-percentage">0.00%</div>
+                </div>
+                <div class="summary-card cutoff-card card-purple">
+                    <div class="summary-header">
+                        <span class="summary-title">Engineering Cutoff</span>
+                        <div class="summary-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    </div>
+                    <div class="summary-value" id="card-cutoff">0.00</div>
+                </div>
+            </div>
+
+            <div class="submit-container">
+                <button type="submit" class="btn-submit">Analyze My Academic Profile</button>
+            </div>
+</div>
+{% endif %}
+{% if result %}
+<style>
+.ai-report{
+    margin-top:45px;
+}
+
+.ai-title{
+    text-align:center;
+    font-size:2rem;
+    font-weight:800;
+    color:#2563EB;
+    margin-bottom:30px;
+}
+
+.ai-summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.ai-box{
+    background:linear-gradient(135deg,#EFF6FF,#EEF2FF);
+    padding:25px;
+    border-radius:18px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    text-align:center;
+}
+
+.ai-box h3{
+    color:#475569;
+    font-size:0.95rem;
+    margin-bottom:10px;
+}
+
+.ai-box p{
+    font-size:1.8rem;
+    font-weight:800;
+    color:#2563EB;
+}
+
+.ai-section{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 8px 22px rgba(0,0,0,0.08);
+}
+
+.ai-section h2{
+    color:#1E293B;
+    margin-bottom:20px;
+}
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+}
+
+.ai-card{
+    background:#F8FAFC;
+    border:1px solid #E2E8F0;
+    border-radius:16px;
+    padding:20px;
+}
+
+.ai-card h3{
+    color:#2563EB;
+    margin-bottom:8px;
+}
+
+.badge-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+}
+
+.badge{
+    background:#EEF2FF;
+    color:#3730A3;
+    padding:10px 16px;
+    border-radius:30px;
+    font-weight:700;
+}
+
+.roadmap-box{
+    background:#FAF5FF;
+    border-left:5px solid #7C3AED;
+    padding:18px;
+    border-radius:14px;
+    margin-bottom:15px;
+}
+
+@media(max-width:768px){
+    .ai-summary,
+    .card-grid{
+        grid-template-columns:1fr;
+    }
+}
+.college-link{
+    text-decoration:none;
+    color:inherit;
+}
+
+.college-click-card{
+    cursor:pointer;
+    transition:.3s;
+}
+
+.college-click-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(37,99,235,.2);
+    border:1px solid #2563EB;
+}
+</style>
+
+<div class="ai-report">
+
+    <h1 class="ai-title">🤖 PATHWISE AI Analysis Report</h1>
+
+    <div class="ai-summary">
+
+        <div class="ai-box">
+            <h3>Total Marks</h3>
+            <p>{{ result.student.total }}</p>
+        </div>
+
+        <div class="ai-box">
+            <h3>Percentage</h3>
+            <p>{{ result.student.percentage|round(2) }}%</p>
+        </div>
+
+        <div class="ai-box">
+            <h3>Medical Cutoff</h3>
+            <p>{{ result.student.cutoff|round(2) }}</p>
+        </div>
+
+    </div>
+
+    <div class="ai-section">
+        <h2>🎓 Recommended Degrees</h2>
+
+        <div class="card-grid">
+            {% for degree in result.degrees %}
+            <div class="ai-card">
+                <h3>{{ degree }}</h3>
+                <p>Best suitable course based on your cutoff.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="ai-section">
+        <h2>💼 Career Opportunities</h2>
+
+        {% for career in result.careers %}
+        <div class="ai-card" style="margin-bottom:15px;">
+            <h3>{{ career.degree }}</h3>
+            <div class="badge-list">
+                {% for item in career.career.split(',') %}
+                <span class="badge">{{ item.strip() }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="ai-section">
+        <h2>🏫 Best Colleges</h2>
+
+        <div class="card-grid">
+
+{% for college in result.colleges %}
+
+<a href="{{ college_links.get(college.college, '#') }}"
+   class="college-link">
+
+<div class="ai-card college-click-card">
+
+    <h3>{{ college.college }}</h3>
+
+    <p><b>Degree:</b> {{ college.degree }}</p>
+
+    <p><b>Location:</b> {{ college.location }}</p>
+
+    <p>
+        <b>Cutoff Range:</b>
+        {{ college.min_cutoff }} - {{ college.max_cutoff }}
+    </p>
+
+</div>
+
+</a>
+
+{% endfor %}
+
+</div>
+    </div>
+
+    <div class="ai-section">
+        <h2>🛣 Learning Roadmap</h2>
+
+        {% for road in result.roadmap %}
+        <div class="roadmap-box">
+            <h3>{{ road.degree }}</h3>
+            <p>{{ road.steps }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="ai-section" style="background:linear-gradient(135deg,#EEF2FF,#F5F3FF);">
+        <h2>🎯 Final AI Recommendation</h2>
+        <p>
+            Based on your total marks, percentage, and engineering cutoff,
+            PATHWISE AI recommends these degrees, careers, colleges, and roadmap
+            as the best possible direction for your Computer Science profile.
+        </p>
+    </div>
+</div>
+{% endif %}
+        </main>
+    </form>
+    </div>
+
+    <script>
+        // DOM Elements mapping
+        const inputs = document.querySelectorAll('.input-mark');
+        const tamilIn = document.getElementById('mark-tamil');
+        const englishIn = document.getElementById('mark-english');
+        const mathsIn = document.getElementById('mark-maths');
+        const physicsIn = document.getElementById('mark-physics');
+        const chemistryIn = document.getElementById('mark-chemistry');
+        const biologyIn = document.getElementById('mark-biology');
+
+        // Output Display Elements
+        const liveTotal = document.getElementById('live-total');
+        const livePercentage = document.getElementById('live-percentage');
+        const liveCutoff = document.getElementById('live-cutoff');
+
+        const cardTotal = document.getElementById('card-total');
+        const cardPercentage = document.getElementById('card-percentage');
+        const cardCutoff = document.getElementById('card-cutoff');
+
+        // Functional Real-Time Calculation Hook
+        function calculateMetrics() {
+            // Safe parsing helper function
+            const getMarkValue = (elem) => {
+                let val = parseFloat(elem.value);
+                if (isNaN(val)) return 0;
+                if (val > 100) { elem.value = 100; val = 100; }
+                if (val < 0) { elem.value = 0; val = 0; }
+                return val;
+            };
+
+            const tamil = getMarkValue(tamilIn);
+            const english = getMarkValue(englishIn);
+            const maths = getMarkValue(mathsIn);
+            const physics = getMarkValue(physicsIn);
+            const chemistry = getMarkValue(chemistryIn);
+            const biology = getMarkValue(biologyIn);
+
+            // 7. TOTAL MARKS FORMULA
+            const totalMarks = tamil + english + maths + physics + chemistry + biology;
+
+            // 8. PERCENTAGE CALCULATION FORMULA
+            const percentage = (totalMarks / 600) * 100;
+
+            const finalCutoff = biology + (physics / 2) + (chemistry / 2);
+
+            // Update DOM Panel Layouts
+            liveTotal.textContent = `${totalMarks} / 600`;
+            livePercentage.textContent = `${percentage.toFixed(2)}%`;
+            liveCutoff.textContent = `${finalCutoff.toFixed(2)} / 200`;
+
+            // Update 10. PREMIUM SUMMARY CARDS
+            cardTotal.textContent = `${totalMarks}`;
+            cardPercentage.textContent = `${percentage.toFixed(2)}%`;
+            cardCutoff.textContent = `${finalCutoff.toFixed(2)}`;
+        }
+
+        // Attach event listener hooks safely
+        inputs.forEach(input => {
+            input.addEventListener('input', calculateMetrics);
+        });
+
+        // Photo Upload Logic Block with absolute ObjectURL management
+        const fileInput = document.getElementById('file-input');
+        const photoPreview = document.getElementById('photo-preview');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.addEventListener('load', function() {
+                    photoPreview.setAttribute('src', this.result);
+                    photoPreview.style.display = 'block';
+                });
+                reader.readAsDataURL(file);
+            }
+        });
+    </script>
+</body>
+</html>

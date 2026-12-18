@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PATHWISE</title>
+ <link rel="icon" href="https://img.freepik.com/premium-vector/pw-linked-logo-business-company-identity-creative-letter-pw-logo-vector_754537-571.jpg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563EB;
+      --purple: #7C3AED;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-400: #94A3B8;
+      --gray-600: #475569;
+      --gray-800: #1E293B;
+      --error: #EF4444;
+      --success: #10B981;
+      --shadow-card: 0 8px 40px rgba(37,99,235,0.10), 0 2px 12px rgba(124,58,237,0.07);
+      --shadow-btn: 0 4px 16px rgba(37,99,235,0.30);
+      --radius-card: 20px;
+      --radius-input: 12px;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 70% 50% at 10% 0%, rgba(37,99,235,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(124,58,237,0.07) 0%, transparent 60%),
+        #FFFFFF;
+      padding: 32px 16px 48px;
+    }
+
+    /* ── Card ── */
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: rgba(255,255,255,0.93);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(37,99,235,0.10);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 40px 44px 36px;
+      animation: fadeUp 0.45s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Brand ── */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand-logo {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid transparent;
+      background: linear-gradient(#fff,#fff) padding-box,
+                  linear-gradient(135deg,var(--blue),var(--purple)) border-box;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.18);
+      flex-shrink: 0;
+    }
+
+    .brand-logo-fallback {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,var(--blue),var(--purple));
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.25);
+    }
+    .brand-logo-fallback svg { width: 26px; height: 26px; color: #fff; }
+
+    .brand-name {
+      font-size: 1.65rem; font-weight: 900; letter-spacing: -0.5px;
+      background: linear-gradient(130deg,var(--blue) 30%,var(--purple) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1;
+    }
+    .brand-tagline {
+      font-size: 0.72rem; font-weight: 500; color: var(--gray-400);
+      letter-spacing: 0.08em; text-transform: uppercase; margin-top: 3px;
+    }
+
+    /* ── Heading ── */
+    .page-heading {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .page-heading h1 {
+      font-size: 2rem; font-weight: 900; letter-spacing: -1px;
+      background: linear-gradient(130deg,var(--blue) 20%,var(--purple) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1.1;
+    }
+    .page-heading p {
+      font-size: 0.85rem; color: var(--gray-400); margin-top: 6px;
+    }
+
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg,transparent,var(--blue),var(--purple),transparent);
+      border-radius: 2px; margin-bottom: 26px; opacity: 0.25;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      display: flex; align-items: center; gap: 10px;
+      margin: 24px 0 16px;
+    }
+    .section-label span {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: linear-gradient(130deg,var(--blue),var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; white-space: nowrap;
+    }
+    .section-label::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(90deg,rgba(37,99,235,0.2),transparent);
+    }
+
+    /* ── Grid ── */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    /* ── Form group ── */
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block; font-size: 0.78rem; font-weight: 600;
+      color: var(--gray-600); margin-bottom: 7px;
+      letter-spacing: 0.03em; text-transform: uppercase;
+    }
+
+    .input-wrap { position: relative; }
+
+    input, select {
+      width: 100%; height: 48px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-input);
+      background: var(--gray-50);
+      padding: 0 14px;
+      font-size: 0.95rem; font-family: inherit;
+      color: var(--gray-800); outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      -webkit-appearance: none; appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+      padding-right: 40px; cursor: pointer;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--blue); background: #fff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+    }
+    input.error, select.error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.10);
+    }
+    input.valid, select.valid {
+      border-color: var(--success);
+    }
+
+    .input-wrap input { padding-right: 46px; }
+
+    .eye-btn {
+      position: absolute; right: 12px; top: 50%;
+      transform: translateY(-50%);
+      background: none; border: none; cursor: pointer; padding: 4px;
+      color: var(--gray-400); display: flex; align-items: center;
+      transition: color 0.15s;
+    }
+    .eye-btn:hover { color: var(--blue); }
+    .eye-btn svg { width: 18px; height: 18px; }
+
+    .field-error {
+      font-size: 0.74rem; color: var(--error);
+      margin-top: 5px; display: none; font-weight: 500;
+    }
+    .field-error.show { display: block; }
+
+    /* Password strength bar */
+    .pw-strength { margin-top: 8px; display: none; }
+    .pw-strength.show { display: block; }
+    .pw-strength-bar {
+      height: 4px; border-radius: 4px; background: var(--gray-200);
+      overflow: hidden; margin-bottom: 4px;
+    }
+    .pw-strength-fill {
+      height: 100%; border-radius: 4px;
+      transition: width 0.3s, background 0.3s;
+      width: 0%;
+    }
+    .pw-strength-label {
+      font-size: 0.72rem; font-weight: 600;
+    }
+
+    /* ── Button ── */
+    .btn-submit {
+      width: 100%; height: 50px;
+      border: none; border-radius: var(--radius-input);
+      background: linear-gradient(130deg,var(--blue) 0%,var(--purple) 100%);
+      color: #fff; font-size: 0.95rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; box-shadow: var(--shadow-btn);
+      position: relative; overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s;
+      margin-top: 8px;
+    }
+    .btn-submit::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(130deg,rgba(255,255,255,0.18) 0%,transparent 60%);
+      opacity: 0; transition: opacity 0.2s;
+    }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,0.38); }
+    .btn-submit:hover::before { opacity: 1; }
+    .btn-submit:active { transform: translateY(0); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .btn-submit .spinner {
+      display: none; width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.4);
+      border-top-color: #fff; border-radius: 50%;
+      animation: spin 0.7s linear infinite; margin: 0 auto;
+    }
+    .btn-submit.loading .btn-text { display: none; }
+    .btn-submit.loading .spinner { display: block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Alert ── */
+    .alert {
+      margin-top: 16px; padding: 12px 16px; border-radius: 10px;
+      font-size: 0.88rem; font-weight: 500; display: none;
+      animation: fadeIn 0.25s ease both;
+    }
+    .alert.show { display: flex; align-items: center; gap: 10px; }
+    .alert.success { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .alert.danger  { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .alert svg { flex-shrink: 0; width: 18px; height: 18px; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Login redirect ── */
+    .login-redirect {
+      text-align: center; margin-top: 22px;
+      font-size: 0.88rem; color: var(--gray-400);
+    }
+    .login-redirect a {
+      font-weight: 700;
+      background: linear-gradient(130deg,var(--blue),var(--purple));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; text-decoration: none; transition: opacity 0.15s;
+    }
+    .login-redirect a:hover { opacity: 0.75; }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .card { padding: 28px 18px 24px; }
+      .grid-2 { grid-template-columns: 1fr; gap: 0; }
+      .page-heading h1 { font-size: 1.7rem; }
+    }
+    @media (max-width: 360px) {
+      .card { padding: 22px 14px 20px; border-radius: 16px; }
+      .brand-name { font-size: 1.35rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .alert, .btn-submit { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" role="main">
+
+  <!-- Brand -->
+  <div class="brand">
+    <img
+      class="brand-logo" src="logo.jpg" alt="PATHWISE logo"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    />
+    <div class="brand-logo-fallback" style="display:none;" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 9m0 8V9m0 0L9 7"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">PATHWISE</div>
+      <div class="brand-tagline">Career Guidance Platform</div>
+    </div>
+  </div>
+
+  <!-- Heading -->
+  <div class="page-heading">
+    <h1>CREATE ACCOUNT</h1>
+    <p>Join thousands of students charting their career path.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Form -->
+  <form id="signupForm" method="POST" action="/signup" autocomplete="on">
+
+    <!-- Personal Information -->
+    <div class="section-label"><span>Personal Information</span></div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="firstname">First Name</label>
+        <input type="text" id="firstName" name="firstname" placeholder="Jane" autocomplete="given-name" />
+        <div class="field-error" id="firstName-error">First name is required.</div>
+      </div>
+      <div class="form-group">
+        <label for="lastname">Last Name</label>
+        <input type="text" id="lastName" name="lastname" placeholder="Doe" autocomplete="family-name" />
+        <div class="field-error" id="lastName-error">Last name is required.</div>
+      </div>
+    </div>
+
+    <!-- Basic Details -->
+    <div class="section-label"><span>Basic Details</span></div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="age">Age</label>
+        <input type="number" id="age" name="age" placeholder="e.g. 20" min="10" max="99" />
+        <div class="field-error" id="age-error">Enter a valid age (10–99).</div>
+      </div>
+      <div class="form-group">
+        <label for="dob">Date of Birth</label>
+        <input type="date" id="dob" name="dob" autocomplete="bday" />
+        <div class="field-error" id="dob-error">Date of birth is required.</div>
+      </div>
+    </div>
+
+    <!-- Contact Details -->
+    <div class="section-label"><span>Contact Details</span></div>
+    <div class="form-group">
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel" />
+      <div class="field-error" id="phone-error">Enter a valid phone number (7–15 digits).</div>
+    </div>
+    <div class="form-group">
+      <label for="country">Country</label>
+      <select id="country" name="country">
+        <option value="" disabled selected>Select your country</option>
+        <option value="IN">India</option>
+        <option value="US">United States</option>
+        <option value="CA">Canada</option>
+        <option value="GB">United Kingdom</option>
+        <option value="AU">Australia</option>
+        <option value="NZ">New Zealand</option>
+        <option value="SG">Singapore</option>
+        <option value="DE">Germany</option>
+        <option value="FR">France</option>
+        <option value="IT">Italy</option>
+        <option value="ES">Spain</option>
+        <option value="NL">Netherlands</option>
+        <option value="CH">Switzerland</option>
+        <option value="SE">Sweden</option>
+        <option value="NO">Norway</option>
+        <option value="DK">Denmark</option>
+        <option value="JP">Japan</option>
+        <option value="KR">South Korea</option>
+        <option value="CN">China</option>
+        <option value="AE">United Arab Emirates</option>
+        <option value="SA">Saudi Arabia</option>
+        <option value="ZA">South Africa</option>
+      </select>
+      <div class="field-error" id="country-error">Please select your country.</div>
+    </div>
+
+    <!-- Academic Information -->
+    <div class="section-label"><span>Academic Information</span></div>
+    <div class="form-group">
+      <label for="level">Completed Course</label>
+      <select id="level" name="completed_course">
+        <option value="" disabled selected>Select your level</option>
+        <option value="10th">10th Std</option>
+        <option value="12th">12th Std</option>
+        <option value="UG">Undergraduate (UG)</option>
+        <option value="PG">Postgraduate (PG)</option>
+      </select>
+      <div class="field-error" id="level-error">Please select your academic level.</div>
+    </div>
+
+    <!-- Account Information -->
+    <div class="section-label"><span>Account Information</span></div>
+    <div class="form-group">
+      <label for="email">Email ID</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" />
+      <div class="field-error" id="email-error">Enter a valid email address.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <input type="password" id="password" name="password" placeholder="Min. 8 characters" autocomplete="new-password" />
+        <button type="button" class="eye-btn" id="togglePw" aria-label="Show password">
+          <svg id="eyePw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+          </svg>
+        </button>
+      </div>
+      <div class="pw-strength" id="pwStrength">
+        <div class="pw-strength-bar"><div class="pw-strength-fill" id="pwFill"></div></div>
+        <div class="pw-strength-label" id="pwLabel"></div>
+      </div>
+      <div class="field-error" id="password-error">Password must be at least 8 characters.</div>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="input-wrap">
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Re-enter your password" autocomplete="new-password" />
+        <button type="button" class="eye-btn" id="toggleCpw" aria-label="Show confirm password">
+          <svg id="eyeCpw" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+          </svg>
+        </button>
+      </div>
+      <div class="field-error" id="confirmPassword-error">Passwords do not match.</div>
+    </div>
+
+    <!-- Submit -->
+    <button type="submit" class="btn-submit" id="submitBtn">
+      <span class="btn-text">CREATE ACCOUNT</span>
+      <div class="spinner"></div>
+    </button>
+
+    <div class="alert" id="alertBox" role="alert" aria-live="polite"></div>
+
+  </form>
+
+  <p class="login-redirect">Already have an account?&nbsp;<a href="/login">Log In</a></p>
+
+</div>
+
+<script>
+  /* ── Eye toggles ── */
+  const EYE_OPEN   = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>`;
+  const EYE_CLOSED = `<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>`;
+
+  function makeToggle(btnId, inputId, iconId) {
+    document.getElementById(btnId).addEventListener('click', () => {
+      const inp  = document.getElementById(inputId);
+      const icon = document.getElementById(iconId);
+      const show = inp.type === 'password';
+      inp.type = show ? 'text' : 'password';
+      icon.innerHTML = show ? EYE_OPEN : EYE_CLOSED;
+      document.getElementById(btnId).setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+    });
+  }
+  makeToggle('togglePw',  'password',        'eyePw');
+  makeToggle('toggleCpw', 'confirmPassword', 'eyeCpw');
+
+  /* ── Password strength ── */
+  const pwInput    = document.getElementById('password');
+  const pwStrength = document.getElementById('pwStrength');
+  const pwFill     = document.getElementById('pwFill');
+  const pwLabel    = document.getElementById('pwLabel');
+
+  const STRENGTH = [
+    { label: 'Very Weak', color: '#EF4444', width: '20%' },
+    { label: 'Weak',      color: '#F97316', width: '40%' },
+    { label: 'Fair',      color: '#EAB308', width: '60%' },
+    { label: 'Strong',    color: '#22C55E', width: '80%' },
+    { label: 'Very Strong', color: '#10B981', width: '100%' },
+  ];
+
+  function scorePassword(pw) {
+    let s = 0;
+    if (pw.length >= 8)  s++;
+    if (pw.length >= 12) s++;
+    if (/[A-Z]/.test(pw)) s++;
+    if (/[0-9]/.test(pw)) s++;
+    if (/[^A-Za-z0-9]/.test(pw)) s++;
+    return Math.min(s, 4);
+  }
+
+  pwInput.addEventListener('input', () => {
+    const pw = pwInput.value;
+    if (!pw) { pwStrength.classList.remove('show'); return; }
+    pwStrength.classList.add('show');
+    const s = scorePassword(pw);
+    const st = STRENGTH[s];
+    pwFill.style.width = st.width;
+    pwFill.style.background = st.color;
+    pwLabel.textContent = st.label;
+    pwLabel.style.color = st.color;
+  });
+
+  /* ── Helpers ── */
+  function setError(id, errorId, show) {
+    const el  = document.getElementById(id);
+    const err = document.getElementById(errorId);
+    if (show) {
+      el.classList.add('error');
+      el.classList.remove('valid');
+      err.classList.add('show');
+    } else {
+      el.classList.remove('error');
+      el.classList.add('valid');
+      err.classList.remove('show');
+    }
+    return !show;
+  }
+
+  function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); }
+  function isValidPhone(v) { return /^\+?[\d\s\-().]{7,15}$/.test(v.trim()); }
+
+  /* Clear on input */
+  ['firstName','lastName','age','dob','phone','country','level','email','password','confirmPassword'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.getElementById(id).classList.remove('error');
+      const errEl = document.getElementById(id + '-error');
+      if (errEl) errEl.classList.remove('show');
+    });
+  });
+
+  function showAlert(type, msg) {
+    const box = document.getElementById('alertBox');
+    const icon = type === 'success'
+      ? `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      : `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+    box.className = `alert show ${type}`;
+    box.innerHTML = icon + '<span>' + msg + '</span>';
+  }
+
+  /* ── Submit ── */
+  document.getElementById('signupForm').addEventListener('submit', async function(e) {
+   // e.preventDefault();
+
+    const get = id => document.getElementById(id).value.trim();
+    const firstName  = get('firstName');
+    const lastName   = get('lastName');
+    const age        = get('age');
+    const dob        = get('dob');
+    const phone      = get('phone');
+    const country    = get('country');
+    const level      = get('level');
+    const email      = get('email');
+    const password   = document.getElementById('password').value;
+    const confirmPw  = document.getElementById('confirmPassword').value;
+
+    let valid = true;
+    valid = setError('firstName',       'firstName-error',       !firstName)              && valid;
+    valid = setError('lastName',        'lastName-error',        !lastName)               && valid;
+    valid = setError('age',             'age-error',             !age || age < 10 || age > 99) && valid;
+    valid = setError('dob',             'dob-error',             !dob)                    && valid;
+    valid = setError('phone',           'phone-error',           !isValidPhone(phone))    && valid;
+    valid = setError('country',         'country-error',         !country)                && valid;
+    valid = setError('level',           'level-error',           !level)                  && valid;
+    valid = setError('email',           'email-error',           !isValidEmail(email))    && valid;
+    valid = setError('password',        'password-error',        password.length < 8)     && valid;
+
+    // Confirm password
+    const pwMismatch = !confirmPw || confirmPw !== password;
+    const errEl = document.getElementById('confirmPassword-error');
+    errEl.textContent = !confirmPw ? 'Please confirm your password.' : 'Passwords do not match.';
+    valid = setError('confirmPassword', 'confirmPassword-error', pwMismatch)              && valid;
+
+    if (!valid) {
+      // Scroll to first error
+      const firstErr = document.querySelector('.error');
+      if (firstErr) firstErr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
+
+    /* Loading */
+    const btn = document.getElementById('submitBtn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    await new Promise(r => setTimeout(r, 1000));
+
+    btn.classList.remove('loading');
+    btn.disabled = false;
+
+    showAlert('success', 'Account Created Successfully! Welcome to PATHWISE.');
+
+    /* 
+      Backend integration placeholder:
+      Replace the setTimeout above with a fetch() call to your API endpoint.
+      On success, redirect the user or store their session token.
+    */
+  });
+</script>
+</body>
+</html>

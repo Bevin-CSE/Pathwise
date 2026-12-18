@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>PATHWISE</title>
+<link rel="icon" href="https://img.freepik.com/premium-vector/pw-linked-logo-business-company-identity-creative-letter-pw-logo-vector_754537-571.jpg">
+<style>
+  /* ── RESET & BASE ─────────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #F8FAFC; color: #0F172A; }
+  a { text-decoration: none; color: inherit; }
+  ul { list-style: none; }
+  img { max-width: 100%; display: block; }
+
+
+ /* ── STICKY HEADER ────────────────────────────────────────── */
+  header {
+    position: sticky; top: 0; z-index: 1000;
+     background:linear-gradient(
+        135deg,
+        #eef6ff,
+        #dbeafe,
+        #bfdbfe
+    );
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid #E2E8F0;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    transition: background 0.3s;
+  }
+  .header-inner {
+    max-width: 1500px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 70px; height: 95px; gap: 16px;
+  }
+  
+.header-btns{
+    margin-left:20px;
+}
+  .logo-wrap { display: flex; align-items: center; gap: 10px; }
+  .logo-wrap img{
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #2563EB;
+}
+  .logo-text{
+    font-size:1.8rem;
+    font-weight:900;
+    color:#0F172A;
+    letter-spacing:1px;
+}
+.logo-text,
+nav a{
+    font-size:1.15rem;
+    font-weight:800;
+    color:#1e293b;
+}
+  .logo-text span { color: #2563EB; }
+
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav a {
+    font-size: 1.08rem; font-weight: 800; color: #334155;
+    transition: color 0.2s; padding: 4px 0;
+    position: relative;
+  }
+  nav a::after {
+    content: ''; position: absolute; left: 0; bottom: -2px;
+    width: 0; height: 2px; background: #2563EB; transition: width 0.2s;
+  }
+  nav a:hover { color: #2563EB; }
+  nav a:hover::after { width: 100%; }
+
+  /* Language Dropdown */
+  .lang-wrap { position: relative; }
+  .lang-btn {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 0.88rem; font-weight: 600; color: #2563EB;
+    background: #ffffff; border: 1px solid #0073ff;
+    border-radius: 8px; padding: 6px 12px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .lang-btn:hover { background: #fb850f; 
+  color: white;}
+  .lang-dropdown {
+    display: none; position: absolute; top: calc(100% + 8px); right: 0;
+    background: rgb(255, 253, 253); border: 1px solid #E2E8F0; border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12); min-width: 160px; overflow: hidden; z-index: 200;
+  }
+  .lang-dropdown.open { display: block; }
+  .lang-dropdown a {
+    display: block; padding: 10px 16px; font-size: 0.88rem; color: #374151; font-weight: 500;
+    transition: background 0.15s;
+  }
+  .lang-dropdown a:hover { background: #F1F5F9; color: #2563EB; }
+
+  .header-btns { display: flex; align-items: center; gap: 10px; }
+  .btn-login {
+    padding: 8px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 700;
+    color: #2563EB; background: #EFF6FF; border: 1.5px solid #BFDBFE; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-login:hover { background: #DBEAFE; }
+  .btn-signup {
+    padding: 8px 20px; border-radius: 8px; font-size: 0.88rem; font-weight: 700;
+    color: white; background: linear-gradient(135deg,#2563EB,#7C3AED); border: none; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 4px 12px rgba(37,99,235,0.3);
+  }
+  .btn-signup:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(37,99,235,0.4); }
+
+  /* ── MODAL OVERLAY ────────────────────────────────────────── */
+  
+  @keyframes modalIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  .modal-close {
+    position: absolute; top: 16px; right: 18px; font-size: 1.4rem; color: #94A3B8;
+    cursor: pointer; background: none; border: none; line-height: 1;
+  }
+  .modal-close:hover { color: #0F172A; }
+  .modal p.sub { font-size: 0.85rem; color: #64748B; margin-bottom: 24px; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 700; color: #374151; margin-bottom: 6px; }
+  .form-group input, .form-group select {
+    width: 100%; padding: 11px 14px; border: 1.5px solid #E2E8F0; border-radius: 10px;
+    font-size: 0.9rem; color: #0F172A; outline: none; transition: border 0.2s;
+    background: #F8FAFC;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: #2563EB; background: white; }
+  
+  .btn-modal-submit:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.45); }
+  .modal-switch a { color: #2563EB; font-weight: 700; cursor: pointer; }
+  .modal-switch a:hover { text-decoration: underline; }
+
+  /* ── HERO ─────────────────────────────────────────────────── */
+.hero{
+    position:relative;
+    width:100%;
+    height:550px;
+    overflow:hidden;
+    margin:0;
+    padding:0;
+}
+
+.hero-img-wrap{
+    width:100%;
+    height:100%;
+}
+
+.hero-img-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center;
+    display:block;
+}
+
+/* Left side overlay only */
+.overlay{
+    position:absolute;
+    top:0;
+    right:0;
+    width:55%;
+    height:100%;
+    z-index:1;
+
+     background:linear-gradient(
+        to left,
+        rgba(37,99,235,0.85) 0%,
+        rgba(37,99,235,0.60) 40%,
+        rgba(37,99,235,0.25) 70%,
+        rgba(37,99,235,0) 100%
+    );
+}
+
+.hero-content{
+    position:absolute;
+    top:50%;
+    right:80px;
+    transform:translateY(-50%);
+    z-index:2;
+    max-width:600px;
+    text-align:right;
+}
+
+.hero-content h1{
+    font-size:5rem;
+    font-weight:900;
+    line-height:1;
+    color:white;
+    margin:0;
+}
+
+.hero-content .future{
+    color:#FFD54F;
+}
+
+.hero-content p{
+    margin-top:20px;
+    color:white;
+    font-size:1.25rem;
+    line-height:1.7;
+}
+  /* ── SECTION BASE ─────────────────────────────────────────── */
+  #about{
+    background:#F1F5F9;
+    padding:80px 20px;
+}
+
+.about-box{
+    max-width:1100px;
+    margin:auto;
+    background:rgba(196, 225, 231, 0.97);
+    padding:50px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+  section { padding: 72px 28px; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+ .section-tag{
+    display:block;
+    width:max-content;
+    margin:0 auto 20px;
+    font-size:3rem;
+    font-weight:900;
+}
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    font-weight:900;
+    margin-bottom:25px;
+    color:#1E3A8A;
+} 
+.section-sub{
+    text-align:center;
+    max-width:850px;
+    margin:0 auto 25px;
+    font-size:1.15rem;
+    line-height:1.8;
+}
+
+.about-content{
+    text-align:center;
+    max-width:900px;
+    margin:auto;
+    font-size:1.05rem;
+    line-height:1.9;
+    color:#64748B;
+}
+  /* ── SERVICES ─────────────────────────────────────────────── */
+  #services { background: white; }
+.services-grid{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    flex-wrap:wrap;
+}
+ .service-card{
+    width:450px;
+    min-height:520px;
+    padding:35px;
+    background:white;
+    border:1px solid #DCE7F5;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+    text-align:center;
+    transition: all 0.5s ease-in-out;
+}
+.service-img{
+    width:220px;
+    height:auto;
+    display:block;
+    margin:0 auto 25px;
+}
+  .service-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 15px px rgba(37,99,235,0.1); border-color: #BFDBFE; }
+  .service-icon { font-size: 2.2rem; }
+  .service-card h3 { font-size: 1.05rem; font-weight: 800; color: #0F172A; }
+  .service-card p { font-size: 0.88rem; color: #64748B; line-height: 1.6; }
+  .service-placeholder { font-size: 0.82rem; color: #94A3B8; font-style: italic; margin-top: auto; }
+
+  /* ── HOW IT WORKS (image 1 style) ────────────────────────── */
+  #howitworks{
+   background:linear-gradient(
+        135deg,
+        #ff0b0b,
+        #ee0e0e
+    );
+    padding:80px 20px;
+}
+.hiw-box{
+    max-width:1000px;
+    margin:auto;
+    background:rgba(230, 166, 239, 0.433);
+    padding:50px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(159, 42, 226, 0.736);
+    text-align:center;
+}
+  .hiw-inner { max-width: 780px; margin: 0 auto; text-align: left; }
+#howitworks h2{
+    text-align:center;
+    font-size:3rem;
+    font-weight:900;
+    color:#1E3A8A;
+    margin-bottom:40px;
+}
+.hiw-item{
+    display:flex;
+    align-items:flex-start;
+    gap:15px;
+    margin-bottom:25px;
+}
+
+.spark{
+    font-size:1.5rem;
+}
+
+.hiw-text{
+    font-size:1.1rem;
+    color:#312525;
+    line-height:1.8;
+}
+  .hiw-text a { color: #7DD3FC; text-decoration: underline; font-weight: 700; }
+  .hiw-cta { text-align: center; margin-top: 40px; }
+  .btn-hiw {
+    display: inline-block; padding: 16px 42px; border-radius: 50px; background: white;
+    color: #3730A3; font-size: 0.9rem; font-weight: 900; letter-spacing: 0.08em;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2); transition: all 0.2s; cursor: pointer; border: none;
+  }
+  .btn-hiw:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.25); }
+
+  /* ── STATS / DAY WE BUILT ─────────────────────────────────── */
+  #stats { background: #F8FAFC; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; margin-bottom: 32px; }
+  .stat-card {
+    background: white; border: 1.5px solid #E2E8F0; border-radius: 16px;
+    padding: 28px 20px; text-align: center;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .stat-num { font-size: 2rem; font-weight: 900; color: #2563EB; }
+  .stat-label { font-size: 0.85rem; color: #64748B; margin-top: 4px; font-weight: 600; }
+
+  .since-badge {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg,#0F172A,#1E3A8A);
+    color: white; padding: 14px 28px; border-radius: 14px;
+    font-size: 0.95rem; font-weight: 700; margin-top: 16px;
+  }
+  .since-badge .dot { width: 10px; height: 10px; border-radius: 50%; background: #10B981; animation: blink 1.2s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ── NEWSLETTER (image 2 style) ───────────────────────────── */
+  #newsletter { background: white; }
+  .news-box {
+    border: 2px solid #7DD3FC; border-radius: 16px; padding: 36px 32px;
+    max-width: 720px; margin: 0 auto;
+  }
+  .news-top { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 28px; }
+  .news-envelope {
+    width: 100px; height: 80px; flex-shrink: 0;
+    background: linear-gradient(135deg,#5B4FC4,#7C3AED);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 2.4rem;
+  }
+  .news-text h3 { font-size: 1rem; color: #0F172A; line-height: 1.6; font-weight: 500; }
+  .news-form-row { display: flex; gap: 12px; margin-top: 8px; }
+  .news-form-row input {
+    flex: 1; padding: 12px 16px; border: 1.5px solid #7DD3FC; border-radius: 10px;
+    font-size: 0.9rem; outline: none; color: #374151;
+  }
+  .news-form-row input:focus { border-color: #2563EB; }
+  .btn-news {
+    padding: 12px 24px; border-radius: 10px; font-size: 0.88rem; font-weight: 800;
+    color: #0EA5E9; background: white; border: 1.5px solid #7DD3FC; cursor: pointer;
+    letter-spacing: 0.06em; transition: all 0.2s;
+  }
+  .btn-news:hover { background: #EFF6FF; }
+  .news-check { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; }
+  .news-check input { margin-top: 3px; accent-color: #2563EB; flex-shrink: 0; }
+  .news-check label { font-size: 0.82rem; color: #0EA5E9; line-height: 1.5; }
+
+  /* ── FOLLOW (image 3 style) ───────────────────────────────── */
+  #follow { background: #F8FAFC; }
+  .follow-title { font-size: 1.9rem; font-weight: 800; color: #5B4FC4; text-align: center; margin-bottom: 40px; }
+  .follow-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 16px;
+    max-width: 900px; margin: 0 auto 20px;
+  }
+  .follow-card {
+    background: #E0E7FF; border-radius: 16px; overflow: hidden;
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem; color: #7C3AED; font-weight: 700; transition: transform 0.2s;
+    position: relative;
+  }
+  .follow-card:hover { transform: scale(1.03); }
+  .follow-card-label {
+    position: absolute; bottom: 12px; left: 0; right: 0; text-align: center;
+    font-size: 0.78rem; font-weight: 700; color: #3730A3;
+    background: rgba(255,255,255,0.75); padding: 4px 8px; border-radius: 0 0 10px 10px;
+  }
+  .follow-address { text-align: center; margin-top: 16px; color: #64748B; font-size: 0.9rem; font-style: italic; }
+
+  /* ── FOOTER (image 4 style) ───────────────────────────────── */
+  footer {
+    background: linear-gradient(135deg,#10B981 0%,#0EA5E9 40%,#5B4FC4 80%,#7C3AED 100%);
+    color: white; padding: 64px 28px 32px;
+  }
+  .footer-inner { max-width: 1100px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: repeat(3,1fr) 280px; gap: 40px; margin-bottom: 48px; }
+  .footer-col h4 { font-size: 1rem; font-weight: 800; color: rgba(255,255,255,0.7); margin-bottom: 18px; }
+  .footer-col ul { display: flex; flex-direction: column; gap: 10px; }
+  .footer-col ul li a {
+    color: white; font-weight: 600; font-size: 0.92rem; text-decoration: underline;
+    transition: opacity 0.2s;
+  }
+  .footer-col ul li a:hover { opacity: 0.7; }
+
+  .footer-right {
+    background: white; border-radius: 16px; padding: 24px 20px;
+    color: #0F172A;
+  }
+  .footer-right h4 { font-size: 1rem; font-weight: 800; color: #0EA5E9; margin-bottom: 14px; }
+  .social-icons { display: flex; gap: 12px; margin-bottom: 20px; }
+  .social-icon {
+    width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; color: white; text-decoration: none; transition: transform 0.2s;
+  }
+  .social-icon:hover { transform: scale(1.1); }
+  .si-yt { background: #FF0000; }
+  .si-ig { background: radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%); }
+  .si-li { background: #0077B5; }
+  .si-tw { background: #1DA1F2; }
+
+  .owner-block { margin-top: 16px; padding-top: 16px; border-top: 1px solid #E2E8F0; }
+  .owner-block p { font-size: 0.82rem; color: #374151; line-height: 1.6; }
+  .owner-block a { color: #0EA5E9; font-weight: 700; }
+  .owner-block a:hover { text-decoration: underline; }
+
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.2); padding-top: 24px; font-size: 0.8rem; color: rgba(255,255,255,0.65); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  .footer-bottom a { color: rgba(255,255,255,0.8); text-decoration: underline; }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────── */
+  @media(max-width:900px){
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .follow-grid { grid-template-columns: repeat(2,1fr); }
+  }
+  @media(max-width:650px){
+    .header-inner { padding: 0 14px; gap: 8px; }
+    nav { gap: 14px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .follow-grid { grid-template-columns: 1fr; }
+    .news-top { flex-direction: column; }
+    .news-form-row { flex-direction: column; }
+    .hero-badge { top: 12px; right: 10px; padding: 10px 14px; }
+    .hero-badge .line1, .hero-badge .line2 { font-size: 0.85rem; }
+  }
+  @media(max-width:480px){
+    nav { display: none; }
+  }
+  .pw-gold{
+    color:#ff8c00;
+    font-weight:900;
+}
+.about-content{
+    max-width:800px;
+    margin:0 auto;
+    text-align:center;
+    line-height:2;
+    font-size:1.1rem;
+    color:#191717;
+}
+#journey{
+    background:#F8FAFC;
+    padding:80px 20px;
+    text-align:center;
+}
+
+.journey-title{
+    font-size:3rem;
+    font-weight:900;
+    color:#1E3A8A;
+    margin-bottom:40px;
+}
+
+.video-container{
+    max-width:1000px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.08);
+}
+
+.video-container video{
+    width:100%;
+    border-radius:15px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- ══════════════════ HEADER ══════════════════════════════════ -->
+<header>
+  <div class="header-inner">
+    <!-- Logo -->
+    <a href="#" class="logo-wrap">
+    <img src="{{ url_for('static',filename='logo.jpg')}}">
+    <span class="logo-text">PATHWISE</span>
+     </a>
+
+    <!-- Nav links -->
+    <nav>
+    <a href="#about" class="about-link">
+    About<span class="pw-gold">-PW</span>
+</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact Us</a>
+    </nav>
+
+      <!-- Language Switcher -->
+      <div class="lang-wrap">
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()">
+          🌐 English ▾
+        </button>
+        <div class="lang-dropdown" id="langDropdown">
+          <a href="#" onclick="setLang('English','en')"> English</a>
+          <a href="#" onclick="setLang('தமிழ்','ta')"> Tamil</a>
+          <a href="#" onclick="setLang('తెలుగు','te')">Telugu</a>
+          <a href="#" onclick="setLang('हिंदी','hi')"> Hindi</a>
+          <a href="#" onclick="setLang('മലയാളം','ml')"> Malayalam</a>
+          <a href="#" onclick="setLang('ಕನ್ನಡ','kn')"> Kannada</a>
+        </div>
+      </div>
+    
+
+    <!-- Auth Buttons -->
+ <div class="header-btns">
+  <button class="btn-login" id="loginBtn">Log In</button>
+  <button class="btn-signup" id="signupBtn">Sign Up</button>
+</div>
+  </div>
+</header>
+<!-- ══════════════════ HERO (01.jpg) ═════════════════════════════ -->
+<section class="hero">
+
+    <div class="hero-img-wrap">
+       <img src="{{ url_for('static', filename='02.jpeg') }}">
+    </div>
+
+    <div class="overlay"></div>
+
+    <div class="hero-content">
+        <h1>Break Your Thoughts.</h1>
+        <h1 class="future">Build Your Future.</h1>
+
+        <p>
+            Discover the right courses, colleges,
+            higher studies and career opportunities
+            through PATHWISE.
+        </p>
+    </div>
+
+</section>
+
+<!-- ══════════════════ ABOUT US ══════════════════════════════════ -->
+<section id="about">
+
+    <div class="about-box">
+
+        <span class="section-tag">PW-PATHWISE</span>
+
+        <h2 class="section-title">
+            What is PATHWISE
+        </h2>
+
+       <div class="about-content">
+        <p class="section-sub">
+            PATHWISE is your personalized career guidance platform that helps students find the right path for their future. From choosing the right stream after 10th grade, selecting courses and colleges after 12th grade, building skills during college, finding job opportunities, or pursuing higher studies abroad, PATHWISE provides clear guidance at every step. Our mission is to help students break confusion, discover their strengths, and confidently build their future.
+        </p>
+       </div>
+
+        
+
+    </div>
+
+</section>
+
+<!-- ══════════════════ SERVICES ══════════════════════════════════ -->
+<section id="services">
+  <div class="section-inner">
+    <span class="section-tag">Services</span>
+    <h2 class="section-title">What We Offer</h2>
+        <div class="services-grid">
+        <!-- Card 2 -->
+      <div class="service-card">
+          <img src="{{ url_for('static',filename='c.png')}}">
+        <h3>Academic & Career Guidance</h3>
+        <p class="service-placeholder">Get personalized recommendations for streams after 10th grade, courses after 12th grade, and colleges based on your marks, interests, and career goals. Discover the best path for your future with confidence. 🎓</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="service-card">
+          <img src="{{ url_for('static',filename='p.png')}}">
+        <h3>Professional  opportunities</h3>
+        <p class="service-placeholder">Analyze your resume, identify missing skills, explore job opportunities, receive PG and study-abroad guidance, and practice with AI-powered mock interviews to confidently prepare for your future real time interview and helps to update your resume also with some skills suggested</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ HOW IT WORKS (Image 1 style) ══════════════ -->
+<section id="features">
+
+    <div class="hiw-box">
+
+        <h2>How It Works</h2>
+        <div class="hiw-item">
+            <span class="spark">🎯</span>
+            <p class="hiw-text">
+                Choose your academic level (10th, 12th, UG, or PG).
+            </p>
+        </div>
+
+        <div class="hiw-item">
+            <span class="spark">📊</span>
+            <p class="hiw-text">
+                PATHWISE analyzes your marks, interests, skills, and goals.
+            </p>
+        </div>
+
+        <div class="hiw-item">
+            <span class="spark">🛤️</span>
+            <p class="hiw-text">
+                Receive personalized guidance for streams, courses, colleges, jobs, and higher studies.
+            </p>
+        </div>
+
+        <div class="hiw-item">
+            <span class="spark">🚀</span>
+            <p class="hiw-text">
+                Follow your customized roadmap and confidently build your future.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ══════════════════ STATS / SINCE ═════════════════════════════ -->
+<section id="stats">
+  <div class="section-inner">
+    <span class="section-tag">By the Numbers</span>
+    <h2 class="section-title">PATHWISE at a Glance</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">1000+</div>
+        <div class="stat-label">Colleges Listed</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Courses Covered</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">50K+</div>
+        <div class="stat-label">Students Guided</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaction Rate</div>
+      </div>
+    </div>
+    <div>
+      <div class="since-badge">
+        <span class="dot"></span>
+        Live since June 19, 2026 — and growing every day 🚀
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ NEWSLETTER (Image 2 style) ════════════════ -->
+<section id="newsletter">
+  <div class="section-inner">
+    <h2 class="section-title" style="text-align:center;color:#5B4FC4">
+      Get our news and events in your inbox!
+    </h2>
+    <div class="news-box">
+      <div class="news-top">
+        <div class="news-envelope">✉️</div>
+        <p class="news-text">
+          <strong>Type Your Emali-ID and receive our daily Updates and offers without fail</strong>
+        </p>
+      </div>
+      <label style="font-size:0.82rem;font-weight:700;color:#0EA5E9;display:block;margin-bottom:8px">Email *</label>
+      <div class="news-form-row">
+        <input type="email" placeholder="e.g., email@example.com" />
+        <button class="btn-news">DONE</button>
+      </div>
+      <div class="news-check">
+        <input type="checkbox" id="newsConsent" />
+        <label for="newsConsent">
+          I agree to receive news, updates, and invitations to events from PATHWISE,
+          including those sent through our newsletter partners.
+        </label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ VIDEO ════════════════════ -->
+<section id="journey">
+
+    <h2 class="journey-title">
+        Follow a Student's Journey with PATHWISE
+    </h2>
+
+    <div class="video-container">
+
+        <video controls>
+   <source src="{{ url_for('static', filename='PW.mp4') }}" type="video/mp4">
+         </video>
+
+    </div>
+
+</section>
+
+<!-- ══════════════════ FOOTER (Image 4 style) ════════════════════ -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-grid">
+
+      <!-- Col 1: For Students -->
+      <div class="footer-col">
+        <h4>For Students</h4>
+        <ul>
+          <li><a href="#">Community</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Design Your Career</a></li>
+          <li><a href="#">My Account</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 2: For Donors -->
+      <div class="footer-col">
+        <h4>For Donors</h4>
+        <ul>
+          <li><a href="#">How You Can Help</a></li>
+          <li><a href="#">Partners</a></li>
+          <li><a href="#">Donate</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: About PATHWISE -->
+      <div class="footer-col">
+        <h4>About PATHWISE</h4>
+        <ul>
+          <li><a href="#">Who We Are</a></li>
+          <li><a href="#">What We Do</a></li>
+          <li><a href="#">Volunteering</a></li>
+          <li><a href="#contact">Get in Touch</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Follow + Contact (image 4 right panel) -->
+      <div class="footer-right">
+        <h4>Follow Us</h4>
+        <div class="social-icons">
+          <a href="https://youtube.com" target="_blank" class="social-icon si-yt" title="YouTube">▶</a>
+          <a href="https://linkedin.com" target="_blank" class="social-icon si-li" title="LinkedIn">in</a>
+          <a href="https://twitter.com" target="_blank" class="social-icon si-tw" title="Twitter / X">𝕏</a>
+        </div>
+
+        <h4 style="margin-bottom:8px">Connect &amp; See Our Daily Updates Through</h4>
+        <p style="font-size:0.8rem;color:#64748B;margin-bottom:16px">
+          Instagram · Twitter · LinkedIn — follow us for career tips, events &amp; inspiration every day.
+        </p>
+
+        <div class="owner-block">
+          <h4 style="color:#2563EB">Contact the Owner</h4>
+          <p>
+            <strong>BEVIN ABRAHAM VB</strong><br/>
+            Have a query? Reach out directly:<br/>
+            <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox">bevinabrahamvb2006@gmail.com</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Footer bottom bar -->
+    <div class="footer-bottom">
+      <span>© PATHWISE 2026. All rights reserved. Built with ❤️ by <strong>Bevin Abraham VB</strong>.</span>
+      <span>
+        <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="#">Terms &amp; Conditions</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════ JAVASCRIPT ═════════════════════════════════ -->
+<script>
+  /* ── Language switcher ── */
+  function toggleLang() {
+    document.getElementById('langDropdown').classList.toggle('open');
+  }
+  function setLang(label, code) {
+    document.getElementById('langBtn').innerHTML = '🌐 ' + label + ' ▾';
+    document.getElementById('langDropdown').classList.remove('open');
+    document.documentElement.lang = code;
+    // Placeholder — wire in i18n library or reload with locale param
+    console.log('Language set to:', code);
+  }
+  // Close dropdown when clicking elsewhere
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.lang-wrap')) {
+      var d = document.getElementById('langDropdown');
+      if (d) d.classList.remove('open');
+    }
+  });
+
+  /* ── Modal helpers ── */
+  document.getElementById("loginBtn").addEventListener("click", function(){
+    window.location.href = "/login";
+});
+
+document.getElementById("signupBtn").addEventListener("click", function(){
+    window.location.href = "/signup";
+});
+  // Close modal on overlay click
+  document.querySelectorAll('.modal-overlay').forEach(function(overlay){
+    overlay.addEventListener('click', function(e){
+      if (e.target === overlay) {
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    });
+  });
+
+  // Close modal on Escape
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(function(m){
+        m.classList.remove('open');
+      });
+      document.body.style.overflow = '';
+    }
+  });
+
+  /* ── Sticky header shadow on scroll ── */
+  window.addEventListener('scroll', function(){
+    document.querySelector('header').style.boxShadow =
+      window.scrollY > 10 ? '0 4px 24px rgba(0,0,0,0.10)' : '0 2px 16px rgba(0,0,0,0.07)';
+  });
+</script>
+</body>
+</html>

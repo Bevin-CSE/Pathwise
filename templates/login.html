@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LPATHWISE</title>
+<link rel="icon" href="https://img.freepik.com/premium-vector/pw-linked-logo-business-company-identity-creative-letter-pw-logo-vector_754537-571.jpg">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue: #2563EB;
+      --purple: #7C3AED;
+      --blue-light: #EFF6FF;
+      --purple-light: #F5F3FF;
+      --gray-50: #F8FAFC;
+      --gray-100: #F1F5F9;
+      --gray-200: #E2E8F0;
+      --gray-400: #94A3B8;
+      --gray-600: #475569;
+      --gray-800: #1E293B;
+      --error: #EF4444;
+      --success: #10B981;
+      --shadow-card: 0 8px 40px rgba(37,99,235,0.10), 0 2px 12px rgba(124,58,237,0.07);
+      --shadow-btn: 0 4px 16px rgba(37,99,235,0.30);
+      --radius-card: 20px;
+      --radius-input: 12px;
+    }
+
+    html, body {
+      height: 100%;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #FFFFFF;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse 70% 50% at 10% 0%, rgba(37,99,235,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(124,58,237,0.07) 0%, transparent 60%),
+        #FFFFFF;
+      padding: 24px 16px;
+    }
+
+    /* ── Card ── */
+    .card {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(37,99,235,0.10);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 40px 44px 36px;
+      animation: fadeUp 0.45s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Brand header ── */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .brand-logo {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid transparent;
+      background: linear-gradient(#fff, #fff) padding-box,
+                  linear-gradient(135deg, var(--blue), var(--purple)) border-box;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.18);
+      flex-shrink: 0;
+    }
+
+    /* Fallback icon when logo.jpg missing */
+    .brand-logo-fallback {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 12px rgba(37,99,235,0.25);
+    }
+    .brand-logo-fallback svg { width: 26px; height: 26px; color: #fff; }
+
+    .brand-name {
+      font-size: 1.65rem;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      background: linear-gradient(130deg, var(--blue) 30%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+    .brand-tagline {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--gray-400);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    /* ── Login heading ── */
+    .login-heading {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+    .login-heading h1 {
+      font-size: 2.1rem;
+      font-weight: 900;
+      letter-spacing: -1px;
+      background: linear-gradient(130deg, var(--blue) 20%, var(--purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.1;
+    }
+    .login-heading p {
+      font-size: 0.85rem;
+      color: var(--gray-400);
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    /* Thin gradient divider */
+    .divider {
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--blue), var(--purple), transparent);
+      border-radius: 2px;
+      margin-bottom: 28px;
+      opacity: 0.25;
+    }
+
+    /* ── Form ── */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gray-600);
+      margin-bottom: 7px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .input-wrap {
+      position: relative;
+    }
+
+    input, select {
+      width: 100%;
+      height: 48px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-input);
+      background: var(--gray-50);
+      padding: 0 14px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--gray-800);
+      outline: none;
+      transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 40px;
+      cursor: pointer;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--blue);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+    }
+
+    input.error, select.error {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(239,68,68,0.10);
+    }
+
+    .input-wrap input { padding-right: 46px; }
+
+    .eye-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: var(--gray-400);
+      display: flex;
+      align-items: center;
+      transition: color 0.15s;
+    }
+    .eye-btn:hover { color: var(--blue); }
+    .eye-btn svg { width: 18px; height: 18px; }
+
+    .field-error {
+      font-size: 0.74rem;
+      color: var(--error);
+      margin-top: 5px;
+      display: none;
+      font-weight: 500;
+    }
+    .field-error.show { display: block; }
+
+    /* ── Remember / Forgot row ── */
+    .extras {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 22px;
+    }
+
+    .remember {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .remember input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      border-radius: 5px;
+      accent-color: var(--blue);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .remember span {
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .forgot {
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: linear-gradient(130deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .forgot:hover { opacity: 0.75; }
+
+    /* ── Login button ── */
+    .btn-login {
+      width: 100%;
+      height: 50px;
+      border: none;
+      border-radius: var(--radius-input);
+      background: linear-gradient(130deg, var(--blue) 0%, var(--purple) 100%);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    }
+    .btn-login::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(130deg, rgba(255,255,255,0.18) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn-login:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,0.38); }
+    .btn-login:hover::before { opacity: 1; }
+    .btn-login:active { transform: translateY(0); box-shadow: var(--shadow-btn); }
+    .btn-login:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .btn-login .spinner {
+      display: none;
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255,255,255,0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin: 0 auto;
+    }
+    .btn-login.loading .btn-text { display: none; }
+    .btn-login.loading .spinner { display: block; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── Alert toast ── */
+    .alert {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: none;
+      animation: fadeIn 0.25s ease both;
+    }
+    .alert.show { display: flex; align-items: center; gap: 10px; }
+    .alert.success { background: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .alert.danger  { background: #FEF2F2; color: #991B1B; border: 1px solid #FECACA; }
+    .alert svg { flex-shrink: 0; width: 18px; height: 18px; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ── Signup redirect ── */
+    .signup-redirect {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 0.88rem;
+      color: var(--gray-400);
+      font-weight: 400;
+    }
+    .signup-redirect a {
+      font-weight: 700;
+      background: linear-gradient(130deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .signup-redirect a:hover { opacity: 0.75; }
+
+    /* ── Responsive ── */
+    @media (max-width: 520px) {
+      .card { padding: 30px 22px 26px; }
+      .login-heading h1 { font-size: 1.75rem; }
+    }
+    @media (max-width: 360px) {
+      .card { padding: 24px 16px 22px; border-radius: 16px; }
+      .brand-name { font-size: 1.4rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card, .alert, .btn-login { animation: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" role="main">
+
+  <!-- Brand Header -->
+  <div class="brand">
+    <img
+      class="brand-logo"
+      src="logo.jpg"
+      alt="PATHWISE logo"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+    />
+    <div class="brand-logo-fallback" style="display:none;" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-1.447-.894L15 9m0 8V9m0 0L9 7" />
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">PATHWISE</div>
+      <div class="brand-tagline">Career Guidance Platform</div>
+    </div>
+  </div>
+
+  <!-- Login Heading -->
+  <div class="login-heading">
+    <h1>LOGIN</h1>
+    <p>Welcome back — pick up where you left off.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Form -->
+  <form id="loginForm" method="POST" action="/login" autocomplete="on">
+    {% if success %}
+    <div style="background:#d4edda;color:#155724;padding:10px;margin-bottom:10px;border-radius:5px;">
+    Account Created Successfully! Please Login.
+  </div>
+  {% endif %}
+  
+  {% if error %}
+  <div style="background:#f8d7da;color:#721c24;padding:10px;margin-bottom:10px;border-radius:5px;">
+    {{ error }}
+  </div>
+  {% endif %}
+
+    <!-- Completed Level -->
+    <div class="form-group">
+      <label for="level">Completed Course</label>
+      <select id="level" name="level" aria-required="true">
+        <option value="" disabled selected>Select your completed level</option>
+        <option value="10th">10th Std</option>
+        <option value="12th">12th Std</option>
+        <option value="UG">Undergraduate (UG)</option>
+        <option value="PG">Postgraduate (PG)</option>
+      </select>
+      <div class="field-error" id="level-error">Please select your completed level.</div>
+    </div>
+
+    <!-- Email -->
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        placeholder="you@example.com"
+        autocomplete="email"
+        aria-required="true"
+      />
+      <div class="field-error" id="email-error">Please enter a valid email address.</div>
+    </div>
+
+    <!-- Password -->
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+          aria-required="true"
+        />
+        <button type="button" class="eye-btn" id="togglePassword" aria-label="Show password">
+          <!-- Eye closed (default) -->
+          <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+          </svg>
+        </button>
+      </div>
+      <div class="field-error" id="password-error">Password cannot be empty.</div>
+    </div>
+
+    <!-- Remember / Forgot -->
+    <div class="extras">
+      <label class="remember" for="remember">
+        <input type="checkbox" id="remember" name="remember" />
+        <span>Remember me</span>
+      </label>
+      <a href="#" class="forgot" tabindex="0">Forgot Password?</a>
+    </div>
+
+    <!-- Login Button -->
+    <button type="submit" class="btn-login" id="loginBtn">
+      <span class="btn-text">LOGIN</span>
+      <div class="spinner"></div>
+    </button>
+
+    <!-- Alert -->
+    <div class="alert" id="alertBox" role="alert" aria-live="polite"></div>
+
+  </form>
+
+  <!-- Signup redirect -->
+  <p class="signup-redirect">
+    Don't have an account?&nbsp;<a href="/signup">Sign Up</a>
+  </p>
+
+</div>
+
+<script>
+  /* ── Password toggle ── */
+  const pwInput      = document.getElementById('password');
+  const toggleBtn    = document.getElementById('togglePassword');
+  const eyeIcon      = document.getElementById('eyeIcon');
+
+  const EYE_OPEN = `<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>`;
+  const EYE_CLOSED = `<path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>`;
+
+  toggleBtn.addEventListener('click', () => {
+    const isPassword = pwInput.type === 'password';
+    pwInput.type = isPassword ? 'text' : 'password';
+    eyeIcon.innerHTML = isPassword ? EYE_OPEN : EYE_CLOSED;
+    toggleBtn.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+  });
+
+  /* ── Validation helpers ── */
+  function setError(inputEl, errorId, show) {
+    const err = document.getElementById(errorId);
+    if (show) {
+      inputEl.classList.add('error');
+      err.classList.add('show');
+    } else {
+      inputEl.classList.remove('error');
+      err.classList.remove('show');
+    }
+  }
+
+  function validateEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim());
+  }
+
+  /* Clear errors on input */
+  ['level', 'email', 'password'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      document.getElementById(id).classList.remove('error');
+      document.getElementById(id + '-error').classList.remove('show');
+    });
+  });
+
+  /* ── Alert helper ── */
+  function showAlert(type, message) {
+    const box = document.getElementById('alertBox');
+    const icon = type === 'success'
+      ? `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`
+      : `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>`;
+    box.className = `alert show ${type}`;
+    box.innerHTML = icon + '<span>' + message + '</span>';
+  }
+</script>
+</body>
+</html>
