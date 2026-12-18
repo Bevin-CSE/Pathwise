@@ -1,175 +1,314 @@
 import sqlite3
 
-MAIN_DB = "database.db"
+from db import get_db_connection
+
+
+# ==========================================
+# DATABASE PATHS
+# These are reference SQLite databases
+# ==========================================
+
 DEGREES_DB = "datasets12/degrees.db"
 CAREERS_DB = "datasets12/careers.db"
 COLLEGES_DB = "datasets12/colleges.db"
 ROADMAP_DB = "datasets12/roadmap.db"
 
 
-def get_latest_student(table_name):
-    conn = sqlite3.connect(MAIN_DB)
-    conn.row_factory = sqlite3.Row
-    cursor = conn.cursor()
+# ==========================================
+# ALLOWED POSTGRESQL TABLES
+# ==========================================
 
-    cursor.execute(f"""
-        SELECT *
-        FROM {table_name}
-        ORDER BY id DESC
-        LIMIT 1
-    """)
+ALLOWED_TABLES = {
+    "twelfth_cse",
+    "twelfth_bio",
+    "twelfth_commerce",
+    "twelfth_bm"
+}
 
-    student = cursor.fetchone()
-    conn.close()
 
-    if student:
-        return dict(student)
-    return None
+# ==========================================
+# FETCH LATEST STUDENT FROM NEON POSTGRESQL
+# ==========================================
 
+def get_latest_student(table_name, email):
+
+    if table_name not in ALLOWED_TABLES:
+        raise ValueError("Invalid student table name")
+
+    conn = None
+
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+
+        cursor.execute(
+            f"""
+            SELECT *
+            FROM {table_name}
+            WHERE user_email = %s
+            ORDER BY id DESC
+            LIMIT 1
+            """,
+            (email,)
+        )
+
+        student = cursor.fetchone()
+
+        if student is None:
+            return None
+
+        columns = [column[0] for column in cursor.description]
+
+        return dict(zip(columns, student))
+
+    finally:
+        if conn:
+            conn.close()
+
+
+# ==========================================
+# FETCH DEGREES
+# SQLite reference database
+# ==========================================
 
 def get_degrees(stream, value, mode):
+
     conn = sqlite3.connect(DEGREES_DB)
+
     conn.row_factory = sqlite3.Row
-    cursor = conn.cursor()
 
-    if mode == "cutoff":
-        cursor.execute("""
-            SELECT degree
-            FROM degrees
-            WHERE stream=?
-            AND ? BETWEEN min_cutoff AND max_cutoff
-            ORDER BY min_cutoff DESC
-            LIMIT 4
-        """, (stream, value))
-    else:
-        cursor.execute("""
-            SELECT degree
-            FROM degrees
-            WHERE stream=?
-            AND ? BETWEEN min_percentage AND max_percentage
-            ORDER BY min_percentage DESC
-            LIMIT 4
-        """, (stream, value))
+    try:
+        cursor = conn.cursor()
 
-    rows = cursor.fetchall()
-    conn.close()
-
-    return [row["degree"] for row in rows]
-
-
-def get_careers(degrees):
-    careers = []
-
-    conn = sqlite3.connect(CAREERS_DB)
-    conn.row_factory = sqlite3.Row
-    cursor = conn.cursor()
-
-    for degree in degrees:
-        cursor.execute("""
-            SELECT career_options
-            FROM careers
-            WHERE degree=?
-        """, (degree,))
-
-        row = cursor.fetchone()
-
-        if row:
-            careers.append({
-                "degree": degree,
-                "career": row["career_options"]
-            })
-
-    conn.close()
-    return careers
-
-
-def get_colleges(degrees, value, mode):
-    colleges = []
-
-    conn = sqlite3.connect(COLLEGES_DB)
-    conn.row_factory = sqlite3.Row
-    cursor = conn.cursor()
-
-    for degree in degrees:
         if mode == "cutoff":
-            cursor.execute("""
-                SELECT *
-                FROM colleges
-                WHERE degree=?
+
+            cursor.execute(
+                """
+                SELECT degree
+                FROM degrees
+                WHERE stream = ?
                 AND ? BETWEEN min_cutoff AND max_cutoff
                 ORDER BY min_cutoff DESC
-                LIMIT 3
-            """, (degree, value))
+                LIMIT 4
+                """,
+                (stream, value)
+            )
+
         else:
-            cursor.execute("""
-                SELECT *
-                FROM colleges
-                WHERE degree=?
+
+            cursor.execute(
+                """
+                SELECT degree
+                FROM degrees
+                WHERE stream = ?
                 AND ? BETWEEN min_percentage AND max_percentage
                 ORDER BY min_percentage DESC
-                LIMIT 3
-            """, (degree, value))
+                LIMIT 4
+                """,
+                (stream, value)
+            )
 
         rows = cursor.fetchall()
 
-        for r in rows:
-            colleges.append({
-                "degree": degree,
-                "college": r["college_name"],
-                "location": r["location"],
-                "min_cutoff": r["min_cutoff"],
-                "max_cutoff": r["max_cutoff"],
-                "min_percentage": r["min_percentage"],
-                "max_percentage": r["max_percentage"]
-            })
+        return [row["degree"] for row in rows]
 
-    conn.close()
-    return colleges[:6]
+    finally:
+        conn.close()
 
+
+# ==========================================
+# FETCH CAREERS
+# SQLite reference database
+# ==========================================
+
+def get_careers(degrees):
+
+    careers = []
+
+    conn = sqlite3.connect(CAREERS_DB)
+
+    conn.row_factory = sqlite3.Row
+
+    try:
+        cursor = conn.cursor()
+
+        for degree in degrees:
+
+            cursor.execute(
+                """
+                SELECT career_options
+                FROM careers
+                WHERE degree = ?
+                """,
+                (degree,)
+            )
+
+            row = cursor.fetchone()
+
+            if row:
+
+                careers.append({
+                    "degree": degree,
+                    "career": row["career_options"]
+                })
+
+        return careers
+
+    finally:
+        conn.close()
+
+
+# ==========================================
+# FETCH COLLEGES
+# SQLite reference database
+# ==========================================
+
+def get_colleges(degrees, value, mode):
+
+    colleges = []
+
+    conn = sqlite3.connect(COLLEGES_DB)
+
+    conn.row_factory = sqlite3.Row
+
+    try:
+        cursor = conn.cursor()
+
+        for degree in degrees:
+
+            if mode == "cutoff":
+
+                cursor.execute(
+                    """
+                    SELECT *
+                    FROM colleges
+                    WHERE degree = ?
+                    AND ? BETWEEN min_cutoff AND max_cutoff
+                    ORDER BY min_cutoff DESC
+                    LIMIT 3
+                    """,
+                    (degree, value)
+                )
+
+            else:
+
+                cursor.execute(
+                    """
+                    SELECT *
+                    FROM colleges
+                    WHERE degree = ?
+                    AND ? BETWEEN min_percentage AND max_percentage
+                    ORDER BY min_percentage DESC
+                    LIMIT 3
+                    """,
+                    (degree, value)
+                )
+
+            rows = cursor.fetchall()
+
+            for row in rows:
+
+                colleges.append({
+                    "degree": degree,
+                    "college": row["college_name"],
+                    "location": row["location"],
+                    "min_cutoff": row["min_cutoff"],
+                    "max_cutoff": row["max_cutoff"],
+                    "min_percentage": row["min_percentage"],
+                    "max_percentage": row["max_percentage"]
+                })
+
+        return colleges[:6]
+
+    finally:
+        conn.close()
+
+
+# ==========================================
+# FETCH ROADMAP
+# SQLite reference database
+# ==========================================
 
 def get_roadmap(degrees):
+
     roadmap = []
 
     conn = sqlite3.connect(ROADMAP_DB)
+
     conn.row_factory = sqlite3.Row
-    cursor = conn.cursor()
 
-    for degree in degrees:
-        cursor.execute("""
-            SELECT roadmap_steps
-            FROM roadmap
-            WHERE degree=?
-        """, (degree,))
+    try:
+        cursor = conn.cursor()
 
-        row = cursor.fetchone()
+        for degree in degrees:
 
-        if row:
-            roadmap.append({
-                "degree": degree,
-                "steps": row["roadmap_steps"]
-            })
+            cursor.execute(
+                """
+                SELECT roadmap_steps
+                FROM roadmap
+                WHERE degree = ?
+                """,
+                (degree,)
+            )
 
-    conn.close()
-    return roadmap
+            row = cursor.fetchone()
+
+            if row:
+
+                roadmap.append({
+                    "degree": degree,
+                    "steps": row["roadmap_steps"]
+                })
+
+        return roadmap
+
+    finally:
+        conn.close()
 
 
-def analyze_12th(table_name, stream, mode):
-    student = get_latest_student(table_name)
+# ==========================================
+# MAIN 12TH ANALYSIS FUNCTION
+# ==========================================
+
+def analyze_12th(table_name, stream, mode, email):
+
+    # Fetch only the logged-in user's record
+    student = get_latest_student(table_name, email)
 
     if student is None:
-        return None
 
+        return {
+            "status": "error",
+            "message": "12th marks details not found"
+        }
+
+    # Get cutoff or percentage
     if mode == "cutoff":
+
         value = student["cutoff"]
+
     else:
+
         value = student["percentage"]
 
+    # ======================================
+    # ANALYSIS
+    # ======================================
+
     degrees = get_degrees(stream, value, mode)
+
     careers = get_careers(degrees)
+
     colleges = get_colleges(degrees, value, mode)
+
     roadmap = get_roadmap(degrees)
 
+    # ======================================
+    # FINAL RESULT
+    # ======================================
+
     return {
+        "status": "success",
         "student": student,
         "stream": stream,
         "mode": mode,
@@ -181,17 +320,57 @@ def analyze_12th(table_name, stream, mode):
     }
 
 
-def analyze_cse():
-    return analyze_12th("twelfth_cse", "CSE", "cutoff")
+# ==========================================
+# CSE ANALYSIS
+# ==========================================
+
+def analyze_cse(email):
+
+    return analyze_12th(
+        "twelfth_cse",
+        "CSE",
+        "cutoff",
+        email
+    )
 
 
-def analyze_bio():
-    return analyze_12th("twelfth_bio", "BIO", "cutoff")
+# ==========================================
+# BIOLOGY ANALYSIS
+# ==========================================
+
+def analyze_bio(email):
+
+    return analyze_12th(
+        "twelfth_bio",
+        "BIO",
+        "cutoff",
+        email
+    )
 
 
-def analyze_commerce():
-    return analyze_12th("twelfth_commerce", "COMMERCE", "percentage")
+# ==========================================
+# COMMERCE ANALYSIS
+# ==========================================
+
+def analyze_commerce(email):
+
+    return analyze_12th(
+        "twelfth_commerce",
+        "COMMERCE",
+        "percentage",
+        email
+    )
 
 
-def analyze_bm():
-    return analyze_12th("twelfth_bm", "BM", "percentage")
+# ==========================================
+# BUSINESS MATHEMATICS ANALYSIS
+# ==========================================
+
+def analyze_bm(email):
+
+    return analyze_12th(
+        "twelfth_bm",
+        "BM",
+        "percentage",
+        email
+    )
